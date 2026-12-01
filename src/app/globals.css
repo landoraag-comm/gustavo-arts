@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #09090a;
+  --color-coal: #0f0f11;
+  --color-graphite: #17171a;
+  --color-smoke: #222226;
+  --color-line: rgb(238 231 218 / 0.09);
+  --color-gold: #b8955a;
+  --color-gold-soft: #d6bd8c;
+  --color-gold-deep: #8f6f33;
+  --color-bone: #eee7da;
+  --color-mute: #9a958c;
+  --color-ember: #e8823a;
+  --color-ok: #7fbf8e;
+  --color-warn: #e2b55b;
+  --color-bad: #d9725f;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Bodoni Moda", "Didot", serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.text-gold-grad {
+  color: var(--color-gold-soft);
+}
+
+.gold-border {
+  border: 1px solid var(--color-line);
+  background: var(--color-coal);
+}
+
+.glass {
+  background: rgb(18 18 20 / 0.94);
+  border: 1px solid var(--color-line);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgb(201 163 92 / 0.6), transparent);
+  height: 1px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Títulos: Fraunces, entrelinha justa */
+.font-display {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-feature-settings: "liga", "kern", "lnum";
+}
+h1.font-display,
+h2.font-display {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Texto vazado */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(238 231 218 / 0.45);
+}
+
+/* ── Fundo das páginas públicas: parede de estuque escura ──
+   O topo (foto do barbeiro) tem fundo próprio. A textura da parede começa onde a foto
+   termina de escurecer e segue por toda a página, rolando junto. Estático e leve. */
+.textured {
+  position: relative;
+  isolation: isolate;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #0b1113;
+}
+/* textura: entra suave logo abaixo do topo */
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/fundo/parede-textura.jpg") 0 0 / 1000px 600px repeat;
+  opacity: 0.45; /* textura discreta: aparece sem roubar a atenção */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 80vh, #000 calc(80vh + 520px));
+  mask-image: linear-gradient(180deg, transparent 0, transparent 80vh, #000 calc(80vh + 520px));
+}
+/* luz âmbar e fumaça bem suaves, só da metade do topo para baixo */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 900px 700px at 0% calc(100vh + 500px), rgb(214 120 40 / 0.12), transparent 70%),
+    radial-gradient(ellipse 900px 700px at 100% 45%, rgb(214 120 40 / 0.08), transparent 70%),
+    radial-gradient(ellipse 1000px 760px at 0% 75%, rgb(214 120 40 / 0.07), transparent 70%),
+    radial-gradient(ellipse 700px 420px at 0% 100%, rgb(120 135 150 / 0.10), transparent 70%),
+    radial-gradient(ellipse 700px 420px at 100% 100%, rgb(110 130 150 / 0.10), transparent 70%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 18%, transparent 82%, rgb(0 0 0 / 0.3));
+}
+
+/* faixa listrada de poste de barbeiro (detalhe decorativo) */
+.pole-stripes {
+  background: repeating-linear-gradient(-45deg, var(--color-gold) 0 10px, var(--color-bone) 10px 20px, var(--color-ink) 20px 30px);
+}
+
+/* ── Cores das séries dos gráficos (validadas para daltonismo) ── */
+:root {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --heat: #d6bd8c;
+}
+
+/* ── Tema claro do painel (botão sol/lua no menu) ──
+   Troca as mesmas variáveis do tema; todas as classes do painel continuam valendo. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f4f1ec;
+  --color-coal: #ffffff;
+  --color-graphite: #f1ede6;
+  --color-smoke: #e6e1d8;
+  --color-line: rgb(40 32 22 / 0.12);
+  --color-gold: #9a7638;
+  --color-gold-soft: #7d5e2a;
+  --color-gold-deep: #6b5023;
+  --color-bone: #1c1915;
+  --color-mute: #6d665b;
+  --color-ember: #cf5f17;
+  --color-ok: #2e8547;
+  --color-warn: #a36f0c;
+  --color-bad: #bf452d;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --heat: #9a7638;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+[data-theme="light"] .glass {
+  background: rgb(255 255 255 / 0.96);
+  border-color: var(--color-line);
+  box-shadow: 0 10px 30px -12px rgb(40 32 22 / 0.25);
+}
+[data-theme="light"] ::selection {
+  color: #fff;
+}
+[data-theme="light"] .shadow-2xl,
+[data-theme="light"] .shadow-xl {
+  --tw-shadow-color: rgb(40 32 22 / 0.18);
+}
+
+/* faixa de serviços correndo (só transform) */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+
+
+/* ── Áreas seguras do celular (barra de endereço/abas do navegador, notch, barra de gestos) ──
+   Os menus fixos ficam sempre dentro da parte visível, alinhados às margens. */
+.safe-top {
+  padding-top: max(1rem, calc(env(safe-area-inset-top) + 0.5rem));
+}
+.safe-top-tight {
+  padding-top: max(0.75rem, calc(env(safe-area-inset-top) + 0.25rem));
+}
+.safe-bottom-nav {
+  bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+.safe-main-pb {
+  padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .safe-main-pb { padding-bottom: 3rem; }
+}
