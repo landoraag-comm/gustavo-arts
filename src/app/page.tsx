@@ -5,6 +5,7 @@ import { Contact, FinalCta, Footer, HowItWorks, Space } from "@/components/home/
 import { Loader } from "@/components/loader";
 import { Manifesto } from "@/components/home/manifesto";
 import { StoreShowcase } from "@/components/home/store";
+import { Reviews } from "@/components/home/reviews";
 import { Nav } from "@/components/nav";
 import { ServiceBand } from "@/components/ornaments";
 import { WhatsAppWidget } from "@/components/whatsapp";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <div className="textured">
       <div className="backdrop" aria-hidden />
+      <div className="spotlights" aria-hidden />
       <Loader />
       <Nav />
       <main>
@@ -24,6 +26,7 @@ export default function Home() {
         <StoreShowcase />
         <HowItWorks />
         <Space />
+        <Reviews />
         <Contact />
         <FinalCta />
       </main>

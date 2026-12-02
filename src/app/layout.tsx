@@ -11,7 +11,13 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: `${site.tagline}. Barbearia e loja de roupas desde ${site.since}: agende seu corte online e compre na vitrine da loja.`,
-  icons: { icon: "/brand/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/brand/favicon-ga.svg", type: "image/svg+xml" },
+      { url: "/brand/icon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: { url: "/brand/icon-180.png", sizes: "180x180" },
+  },
   openGraph: {
     title: `${site.name} — Barber & Store`,
     description: `${site.slogan} Agende seu corte e confira a loja ✂️`,
@@ -20,13 +26,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     type: "website",
     // card que aparece ao mandar o link no WhatsApp/Instagram/Facebook (1200×630)
-    images: [{ url: "/og-image.jpg?v=1", width: 1200, height: 630, alt: `${site.name} — Barber & Store` }],
+    images: [{ url: "/og-gustavo-arts.jpg", width: 1200, height: 630, alt: `${site.name} — Barber & Store` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — Barber & Store`,
     description: site.slogan,
-    images: ["/og-image.jpg?v=1"],
+    images: ["/og-gustavo-arts.jpg"],
   },
 };
 

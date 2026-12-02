@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock3, MapPin, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
 import { gallery } from "@/config/gallery";
 import { InstagramIcon, Logo, Monogram, WhatsAppIcon } from "../brand";
@@ -22,7 +22,7 @@ function Tile({ i, className }: { i: number; className?: string }) {
           <ParallaxImage
             src={g.src}
             alt={g.alt}
-            className="h-full w-full opacity-80 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+            className="h-full w-full opacity-90 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-graphite">
@@ -59,8 +59,8 @@ export function Space() {
           </div>
           <Reveal delay={0.15}>
             <p className="max-w-md leading-relaxed text-bone/60">
-              Luz quente, madeira escura e araras com as peças da casa. Enquanto espera a sua vez, você já escolhe a
-              camiseta — tudo no mesmo endereço: {site.address.street}, {site.address.district}.
+              Araras cheias, parede de bonés, tênis na prateleira e a cesta de basquete em neon. Enquanto espera a sua
+              vez, você já escolhe a camiseta — tudo no mesmo endereço: {site.address.street}, {site.address.district}.
             </p>
           </Reveal>
         </div>
@@ -133,6 +133,12 @@ export function Contact() {
                     Abrir no mapa <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
+              </div>
+              <div className="flex gap-4">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                <a href={`tel:+${site.whatsapp}`} className="font-medium hover:text-gold-soft">
+                  {site.phone}
+                </a>
               </div>
               <div className="flex gap-4">
                 <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
@@ -259,7 +265,9 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-6 py-5 text-xs text-mute">
           <span>© {new Date().getFullYear()} Gustavo Arts · Barber &amp; Store</span>
-          <span>Desde {site.since}</span>
+          <a href="https://www.instagram.com/landora.ag/" target="_blank" rel="noopener noreferrer" className="transition hover:text-bone">
+            Desenvolvido por <b className="font-bold text-bone">Landora</b>®
+          </a>
         </div>
       </div>
     </footer>

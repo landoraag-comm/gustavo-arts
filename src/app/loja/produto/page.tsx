@@ -11,6 +11,7 @@ export default function ProdutoPage() {
   return (
     <div className="textured">
       <div className="backdrop" aria-hidden />
+      <div className="spotlights" aria-hidden />
       <Nav />
       <main className="min-h-dvh pt-[calc(6.5rem+env(safe-area-inset-top))]">
         <Suspense>

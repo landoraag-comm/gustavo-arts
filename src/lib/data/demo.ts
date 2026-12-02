@@ -396,6 +396,10 @@ export const demoSource: DataSource = {
     save();
   },
 
+  async ensureDefaults() {
+    return false;
+  },
+
   // ── Loja ──
   async listProducts() {
     return clone(load().products.filter((p) => p.active).sort((a, b) => a.order - b.order));

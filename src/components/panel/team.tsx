@@ -222,7 +222,7 @@ export function TeamView({ team, appts, me, onChanged }: { team: Barber[]; appts
               <p>Senha provisória: {created.password}</p>
             </div>
             <p className="text-xs text-mute">
-              A agenda dele já começa no padrão: segunda a sábado, 8h às 18h, de uma em uma hora. Ele (ou você, em “Horários”) pode mudar.
+              A agenda dele já começa no padrão: terça a sexta 9h–19h e sábado 8h–18h, de uma em uma hora. Ele (ou você, em “Horários”) pode mudar.
             </p>
           </div>
         ) : (

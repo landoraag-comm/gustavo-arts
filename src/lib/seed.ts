@@ -4,7 +4,7 @@ import type { Barber, DaySchedule, Service, Weekday } from "./types";
  * Dados iniciais.
  * - Catálogo: catálogo base de cortes, barbas e combos
  *   (valores sugeridos — o dono ajusta em Painel → Catálogo).
- * - Horário padrão de todo barbeiro novo: segunda a sábado, das 8h às 18h, de uma em uma hora.
+ * - Horário padrão de todo barbeiro novo: terça a sexta 9h–19h e sábado 8h–18h, de uma em uma hora.
  */
 
 export const DEFAULT_SLOT_MINUTES = 60;
@@ -17,15 +17,15 @@ const d = (open: boolean, start = "08:00", end = "18:00"): DaySchedule => ({
   breakEnd: null,
 });
 
-/** Semana padrão: seg–sáb 08:00–18:00, domingo fechado. */
+/** Semana padrão (horário da loja): ter–sex 09:00–19:00, sáb 08:00–18:00, dom e seg fechado. */
 export const defaultWeekly = (): Record<Weekday, DaySchedule> => ({
   0: d(false),
-  1: d(true),
-  2: d(true),
-  3: d(true),
-  4: d(true),
-  5: d(true),
-  6: d(true),
+  1: d(false),
+  2: d(true, "09:00", "19:00"),
+  3: d(true, "09:00", "19:00"),
+  4: d(true, "09:00", "19:00"),
+  5: d(true, "09:00", "19:00"),
+  6: d(true, "08:00", "18:00"),
 });
 
 let o = 0;

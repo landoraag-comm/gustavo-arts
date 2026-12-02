@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -23,8 +23,8 @@ const links = [
  * o painel claro e o resto fica branco sobre o preto, exatamente como no letreiro da loja.
  */
 export function Nav() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const { profile } = useApp();
@@ -32,9 +32,7 @@ export function Nav() {
   const count = cartCount(useCart());
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setCompact(y > 40);
-    setHidden(y > 400 && y > prev && !open);
   });
 
   const accountHref = profile ? (profile.role === "client" ? "/conta" : "/painel") : "/entrar";
@@ -44,16 +42,18 @@ export function Nav() {
     <>
       <motion.header
         initial={{ y: -40, opacity: 0 }}
-        animate={{ y: hidden ? -120 : 0, opacity: 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="safe-top fixed inset-x-0 top-0 z-50 flex justify-center px-4 [padding-left:max(1rem,env(safe-area-inset-left))] [padding-right:max(1rem,env(safe-area-inset-right))]"
       >
         <nav
           className={clsx(
-            "facade-split flex w-full max-w-6xl items-center justify-between overflow-hidden rounded-full border border-white/10 pr-2 transition-[padding,box-shadow] duration-300",
+            "facade-split relative flex w-full max-w-6xl items-center justify-between overflow-hidden rounded-full border border-white/10 pr-2 transition-[padding,box-shadow] duration-300",
             compact ? "py-1.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.95)]" : "py-2.5",
           )}
         >
+          {/* barrinha de progresso da rolagem */}
+          <motion.span style={{ scaleX: progress }} className="pointer-events-none absolute inset-x-6 bottom-0 h-px origin-left bg-gold/70" />
           <Link href="/" aria-label="Gustavo Arts — início" className="facade-logo shrink-0 py-1">
             <Logo variant="light" className="logo-light block h-auto w-full" />
             <Logo variant="split" className="logo-split h-auto w-full" />

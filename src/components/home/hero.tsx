@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useState } from "react";
 import { site } from "@/config/site";
 import { CharReveal } from "../fx";
@@ -10,12 +10,22 @@ import { ease } from "../ui";
 
 export function Hero() {
   const [D] = useState(introDelay);
+  const { scrollY } = useScroll();
+  // a foto desce mais devagar que a página (profundidade) e o texto sobe e some
+  const photoY = useTransform(scrollY, [0, 900], [0, 180]);
+  const textY = useTransform(scrollY, [0, 700], [0, -60]);
+  const textO = useTransform(scrollY, [0, 520], [1, 0.25]);
 
   return (
     <section id="inicio" className="relative flex flex-col overflow-hidden bg-ink sm:min-h-[100svh]">
       {/* a fachada da loja. No celular usa a foto quadrada inteira no topo; no computador, a larga ocupando tudo */}
-      <div className="absolute inset-x-0 top-0 aspect-square sm:inset-0 sm:aspect-auto">
-        <picture>
+      <motion.div style={{ y: photoY }} className="absolute inset-x-0 top-0 aspect-square sm:inset-0 sm:aspect-auto">
+        <motion.picture
+          className="block h-full w-full"
+          initial={{ scale: 1.14, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 2.4, delay: Math.max(0, D - 0.5), ease: [0.22, 1, 0.36, 1] }}
+        >
           <source media="(min-width: 640px)" srcSet={site.heroImage} />
           { }
           <img
@@ -25,8 +35,8 @@ export function Hero() {
             decoding="async"
             className="h-full w-full object-cover object-[50%_20%]"
           />
-        </picture>
-      </div>
+        </motion.picture>
+      </motion.div>
       {/* véu escuro: a foto fica de fundo, sem brigar com o texto */}
       <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-ink/45 sm:inset-0 sm:aspect-auto sm:bg-ink/50" />
       <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-[linear-gradient(180deg,rgb(10_10_10/0.6)_0%,transparent_22%,transparent_50%,#0b0b0b_100%)] sm:hidden" />
@@ -38,7 +48,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pt-[78vw] pb-10 sm:pt-[46svh] sm:pb-14">
-        <div className="max-w-3xl">
+        <motion.div style={{ y: textY, opacity: textO }} className="max-w-3xl">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -80,7 +90,7 @@ export function Hero() {
               Ver a loja
             </LuxLink>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* faixa de informações */}

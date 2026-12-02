@@ -105,7 +105,7 @@ export function AvailabilityView({ barber, onSaved, title = "Sua disponibilidade
             </label>
           </div>
           <p className="mt-2 text-xs text-mute">
-            Padrão: segunda a sábado, das 8h às 18h, de uma em uma hora. Serviços mais longos ocupam os horários seguintes.
+            Padrão: terça a sexta das 9h às 19h e sábado das 8h às 18h, de uma em uma hora. Serviços mais longos ocupam os horários seguintes.
           </p>
           <ul className="mt-5 divide-y divide-line">
             {WEEK.map(({ d, label }) => {

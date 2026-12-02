@@ -75,7 +75,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
       transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="group relative"
     >
-      <Link href={href} className="block overflow-hidden rounded-[1.6rem] bg-paper">
+      <Link href={href} className="block overflow-hidden rounded-[1.6rem] bg-paper shadow-[0_20px_40px_-28px_rgba(0,0,0,0.9)] transition duration-500 ease-out group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_60px_-30px_rgba(222,140,60,0.45)]">
         <div className="relative aspect-[4/5]">
           <ProductImage src={p.images[0]} alt={p.name} className={clsx("absolute inset-0 h-full w-full transition duration-700 ease-out group-hover:scale-[1.04]", p.images[1] && "group-hover:opacity-0")} />
           {p.images[1] && (

@@ -79,6 +79,12 @@ export interface DataSource {
   saveService(s: Service): Promise<void>;
   deleteService(id: string): Promise<void>;
 
+  /**
+   * Dono: cria o catálogo de serviços e os produtos padrão da loja na primeira vez
+   * (só se estiverem vazios). Depois tudo é editado no painel. Devolve true se criou algo.
+   */
+  ensureDefaults(): Promise<boolean>;
+
   // ── Loja ──
   /** Produtos ativos (vitrine). */
   listProducts(): Promise<Product[]>;

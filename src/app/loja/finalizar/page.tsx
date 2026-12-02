@@ -8,6 +8,7 @@ export default function FinalizarPage() {
   return (
     <div className="textured">
       <div className="backdrop" aria-hidden />
+      <div className="spotlights" aria-hidden />
       <Nav />
       <main className="min-h-dvh pt-[calc(7rem+env(safe-area-inset-top))] pb-24">
         <Checkout />

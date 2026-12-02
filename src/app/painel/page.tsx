@@ -121,7 +121,7 @@ function ThemeButton({ theme, onToggle, withLabel }: { theme: "dark" | "light"; 
 
 export default function PainelPage() {
   const router = useRouter();
-  const { profile, authReady, barbers, services } = useApp();
+  const { profile, authReady, barbers, services, refreshCatalog, refreshProducts } = useApp();
   const isAdmin = profile?.role === "admin";
   const [tab, setTab] = useState<Tab | null>(null);
   const [more, setMore] = useState(false);
@@ -159,9 +159,19 @@ export default function PainelPage() {
   }, [isAdmin]);
   useEffect(() => {
     if (!isAdmin) return;
-    reloadProducts();
+    // primeira vez: cria o catálogo de serviços e os produtos padrão (editáveis aqui no painel)
+    data
+      .ensureDefaults()
+      .then((created) => {
+        reloadProducts();
+        if (created) {
+          refreshCatalog().catch(() => {});
+          refreshProducts().catch(() => {});
+        }
+      })
+      .catch(() => reloadProducts());
     return data.watchOrders(setOrders);
-  }, [isAdmin, reloadProducts]);
+  }, [isAdmin, reloadProducts]); // eslint-disable-line react-hooks/exhaustive-deps
   // estoque muda quando um pedido é confirmado/cancelado
   const stockSig = (orders ?? []).map((o) => o.id + o.stockApplied).join();
   useEffect(() => {

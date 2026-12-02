@@ -32,6 +32,7 @@ import { blankBarber, seedServices } from "../seed";
 import { busyId } from "../time";
 import type { Appointment, Barber, BusySlot, Order, Product, Service } from "../types";
 import { StockError, composeOrder, orderCode, stockDelta } from "../store";
+import { seedProducts } from "../seed-store";
 import { SlotTakenError, isStaff, type DataSource, type Profile } from "./types";
 
 export const firebaseConfig = firebaseWebConfig;
@@ -318,6 +319,37 @@ export const firebaseSource: DataSource = {
   },
   async deleteService(id) {
     await deleteDoc(doc(fb().db, "services", id));
+  },
+
+  async ensureDefaults() {
+    const { db } = fb();
+    const cref = doc(db, "config", "main");
+    const cfg = await getDoc(cref);
+    if (!cfg.exists()) return false;
+    const c = cfg.data() as { servicesSeeded?: boolean; storeSeeded?: boolean };
+    let created = false;
+    const patch: Record<string, boolean> = {};
+    if (!c.servicesSeeded) {
+      if ((await getDocs(collection(db, "services"))).empty) {
+        const b = writeBatch(db);
+        seedServices.forEach((x) => b.set(doc(db, "services", x.id), strip(x)));
+        await b.commit();
+        created = true;
+      }
+      patch.servicesSeeded = true;
+    }
+    if (!c.storeSeeded) {
+      if ((await getDocs(collection(db, "products"))).empty) {
+        const b = writeBatch(db);
+        const now = Date.now();
+        seedProducts.forEach((x, i) => b.set(doc(db, "products", x.id), strip({ ...x, createdAt: now + i })));
+        await b.commit();
+        created = true;
+      }
+      patch.storeSeeded = true;
+    }
+    if (Object.keys(patch).length) await updateDoc(cref, patch);
+    return created;
   },
 
   // ── Loja ──
