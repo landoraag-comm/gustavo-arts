@@ -12,48 +12,51 @@ export function Hero() {
   const [D] = useState(introDelay);
 
   return (
-    <section id="inicio" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink">
-      {/* foto estática, sem parallax nem zoom */}
-      <div className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={site.heroImage}
-          alt=""
-          aria-hidden
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-[65%_35%] opacity-90 [filter:grayscale(.35)_sepia(.25)_contrast(1.05)]"
-        />
+    <section id="inicio" className="relative flex flex-col overflow-hidden bg-ink sm:min-h-[100svh]">
+      {/* a fachada da loja. No celular usa a foto quadrada inteira no topo; no computador, a larga ocupando tudo */}
+      <div className="absolute inset-x-0 top-0 aspect-square sm:inset-0 sm:aspect-auto">
+        <picture>
+          <source media="(min-width: 640px)" srcSet={site.heroImage} />
+          { }
+          <img
+            src={site.heroImageMobile}
+            alt="Fachada da Gustavo Arts — Barber & Store"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_20%]"
+          />
+        </picture>
       </div>
-      {/* escurece só onde fica o texto; a foto aparece bem do lado direito */}
-      <div className="pointer-events-none absolute inset-0 bg-ink/55 sm:hidden" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(9_9_10/0.96)_0%,rgb(9_9_10/0.82)_32%,rgb(9_9_10/0.35)_58%,rgb(9_9_10/0.05)_100%)] sm:block" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(9_9_10/0.55)_0%,transparent_22%,transparent_62%,#0b1113_100%)]" />
+      {/* véu escuro: a foto fica de fundo, sem brigar com o texto */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-ink/45 sm:inset-0 sm:aspect-auto sm:bg-ink/50" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-[linear-gradient(180deg,rgb(10_10_10/0.6)_0%,transparent_22%,transparent_50%,#0b0b0b_100%)] sm:hidden" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(180deg,rgb(10_10_10/0.6)_0%,transparent_20%,transparent_36%,rgb(10_10_10/0.8)_62%,#0b0b0b_100%)] sm:block" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(10_10_10/0.8)_0%,rgb(10_10_10/0.3)_45%,transparent_70%)] sm:block" />
       {/* poste de barbeiro na lateral */}
-      <div className="pointer-events-none absolute right-6 top-1/2 hidden h-56 w-3 -translate-y-1/2 overflow-hidden rounded-full opacity-70 ring-1 ring-gold/40 lg:block">
+      <div className="pointer-events-none absolute right-6 top-1/2 hidden h-56 w-3 -translate-y-1/2 overflow-hidden rounded-full opacity-80 ring-1 ring-white/25 lg:block">
         <div className="pole-stripes h-full w-full" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-36 pb-16">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pt-[78vw] pb-10 sm:pt-[46svh] sm:pb-14">
         <div className="max-w-3xl">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: D + 0.1, duration: 0.7, ease }}
-            className="label inline-flex items-center rounded-full border border-line bg-coal/70 px-4 py-2 text-gold"
+            className="label inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-4 py-2 text-gold-soft backdrop-blur-sm"
           >
-            Barbearia · Itapeva — SP
+            Barber &amp; Store <span className="h-1 w-1 rounded-full bg-ember" /> Desde {site.since}
           </motion.p>
 
-          <h1 className="mt-6 font-display sm:mt-8 text-[clamp(2.5rem,7.4vw,6rem)] leading-[0.98]">
+          <h1 className="mt-6 font-display text-[clamp(2.4rem,6vw,4.9rem)] leading-[0.95] uppercase">
             <span className="block">
-              <CharReveal text="Você merece" delay={D + 0.15} />
+              <CharReveal text="Corte na cadeira," delay={D + 0.15} />
             </span>
             <span className="block">
-              <CharReveal text="seu melhor" delay={D + 0.3} />
-            </span>
-            <span className="block italic text-gold-soft">
-              <CharReveal text="estilo." delay={D + 0.45} />
+              <CharReveal text="estilo na" delay={D + 0.3} />{" "}
+              <span className="italic text-gold-soft">
+                <CharReveal text="vitrine." delay={D + 0.45} />
+              </span>
             </span>
           </h1>
 
@@ -61,20 +64,20 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: D + 0.6, duration: 0.7, ease }}
-            className="mt-9 max-w-sm text-[1rem] font-light leading-relaxed text-bone/70"
+            className="mt-7 max-w-md text-[1rem] font-light leading-relaxed text-bone/75"
           >
-            Corte, barba e acabamento feitos com calma e precisão. Escolha seu barbeiro e reserve o horário online.
+            Barbearia e loja de roupas no mesmo endereço. Reserve seu horário com o barbeiro que preferir e leve a camiseta da casa.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: D + 0.7, duration: 0.7, ease }}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className="mt-9 flex flex-wrap items-center gap-3"
           >
             <LuxLink href="/agendar">Agendar horário</LuxLink>
-            <LuxLink href="#barbeiros" variant="outline">
-              Conheça a equipe
+            <LuxLink href="/loja/" variant="outline">
+              Ver a loja
             </LuxLink>
           </motion.div>
         </div>
@@ -96,7 +99,7 @@ export function Hero() {
           </div>
           <div className="hidden py-5 sm:block sm:px-8">
             <dt className="label text-mute">Horário</dt>
-            <dd className="mt-2 font-light text-bone/85">Segunda a sábado</dd>
+            <dd className="mt-2 font-light text-bone/85">{site.hours[0].days} · {site.hours[0].time}</dd>
           </div>
           <div className="hidden py-5 sm:block sm:pl-8">
             <dt className="label text-mute">Instagram</dt>

@@ -354,7 +354,7 @@ export function DashboardView({
   );
 }
 
-function Kpi({ label, value, now, before, hint }: { label: string; value: string; now?: number; before?: number; hint?: string }) {
+export function Kpi({ label, value, now, before, hint }: { label: string; value: string; now?: number; before?: number; hint?: string }) {
   const has = now !== undefined && before !== undefined && before > 0;
   const pct = has ? Math.round(((now! - before!) / before!) * 100) : null;
   return (

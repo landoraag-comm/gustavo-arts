@@ -7,7 +7,7 @@ import { Reveal } from "../ui";
 import { OrnamentDivider } from "../ornaments";
 
 export function Manifesto() {
-  const { services, barbers } = useApp();
+  const { services, barbers, products } = useApp();
 
   return (
     <section className="relative overflow-hidden border-t border-line py-16 sm:py-28 lg:py-36">
@@ -15,8 +15,8 @@ export function Manifesto() {
         <OrnamentDivider className="mb-10" />
         <Reveal>
           <p className="font-display text-[clamp(1.55rem,4.4vw,3.6rem)] font-light leading-[1.22] text-bone">
-            Aqui o corte não tem pressa. É <span className="italic text-gold-soft">ritual</span>: conversa boa, mão
-            firme e o acabamento que faz você levantar da cadeira outra pessoa.
+            Desde 2012 a gente faz duas coisas: corte com <span className="italic text-gold-soft">capricho</span> e roupa
+            com atitude. Você senta na cadeira, sai alinhado — e, se quiser, leva o estilo para casa.
           </p>
         </Reveal>
 
@@ -24,8 +24,8 @@ export function Manifesto() {
           {[
             { n: barbers.length || 4, label: "Barbeiros" },
             { n: services.length || 14, label: "Serviços" },
-            { n: 6, label: "Dias por semana" },
-            { n: 30, label: "Dias de agenda aberta" },
+            { n: new Date().getFullYear() - 2012, label: "Anos de casa" },
+            { n: products.length || 10, label: "Peças na vitrine" },
           ].map((s, i) => (
             <motion.div
               key={s.label}

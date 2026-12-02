@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
 import { gallery } from "@/config/gallery";
-import { InstagramIcon, Monogram, WhatsAppIcon, Wordmark } from "../brand";
+import { InstagramIcon, Logo, Monogram, WhatsAppIcon } from "../brand";
 import { CharReveal, Diamond, MaskReveal, ParallaxImage } from "../fx";
 import { LuxLink } from "../lux-link";
 import { Eyebrow, Reveal } from "../ui";
@@ -32,7 +32,7 @@ function Tile({ i, className }: { i: number; className?: string }) {
       </MaskReveal>
       <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/85 to-transparent p-5">
         <span className="label text-bone/85">{g?.alt}</span>
-        <span className="font-display text-sm italic text-gold-soft">0{i + 1}</span>
+        <span className="font-display text-sm text-gold-soft">0{i + 1}</span>
       </figcaption>
     </figure>
   );
@@ -50,17 +50,17 @@ export function Space() {
               <Eyebrow>O espaço</Eyebrow>
             </Reveal>
             <h2 className="mt-6 font-display text-[2.4rem] leading-[1.02] sm:text-6xl lg:text-7xl">
-              <CharReveal text="Casa nova," inView />
+              <CharReveal text="Barbearia na frente," inView />
               <br />
               <span className="italic text-gold-soft">
-                <CharReveal text="mesmo capricho." inView delay={0.3} />
+                <CharReveal text="loja do lado." inView delay={0.3} />
               </span>
             </h2>
           </div>
           <Reveal delay={0.15}>
             <p className="max-w-md leading-relaxed text-bone/60">
-              Cimento queimado, espelhos com luz quente e poltronas de couro preto. Um ambiente pensado para você
-              relaxar enquanto a gente cuida do seu visual — na {site.address.street}, {site.address.district}.
+              Luz quente, madeira escura e araras com as peças da casa. Enquanto espera a sua vez, você já escolhe a
+              camiseta — tudo no mesmo endereço: {site.address.street}, {site.address.district}.
             </p>
           </Reveal>
         </div>
@@ -82,9 +82,9 @@ export function Space() {
 /* ───────────────────────── Como funciona ───────────────────────── */
 
 const steps = [
-  { n: "I", title: "Escolha o barbeiro", text: "Veja a equipe e quem tem horário livre." },
-  { n: "II", title: "Escolha o serviço", text: "Preço e duração antes de confirmar." },
-  { n: "III", title: "Reserve", text: "Só nome e celular. Com conta, a confirmação é imediata." },
+  { n: "01", title: "Escolha o barbeiro", text: "Veja a equipe e quem tem horário livre." },
+  { n: "02", title: "Escolha o serviço", text: "Preço e duração antes de confirmar." },
+  { n: "03", title: "Reserve", text: "Só nome e celular. Com conta, a confirmação é imediata." },
 ];
 
 export function HowItWorks() {
@@ -93,7 +93,7 @@ export function HowItWorks() {
       <div className="mx-auto grid max-w-6xl px-6 md:grid-cols-3 md:divide-x md:divide-line">
         {steps.map((s, i) => (
           <Reveal key={s.title} delay={i * 0.1} className="border-b border-line py-12 last:border-b-0 md:border-b-0 md:px-10 md:first:pl-0 md:last:pr-0">
-            <span className="font-display text-xl italic text-gold">{s.n}.</span>
+            <span className="font-display text-xl text-gold">{s.n}</span>
             <h3 className="mt-4 font-display text-3xl">{s.title}</h3>
             <p className="mt-3 max-w-xs text-sm font-light leading-relaxed text-bone/55">{s.text}</p>
           </Reveal>
@@ -113,7 +113,7 @@ export function Contact() {
           <Reveal className="gold-border flex flex-col rounded-3xl p-8 sm:p-10">
             <Eyebrow>Onde estamos</Eyebrow>
             <h2 className="mt-6 font-display text-3xl leading-tight sm:text-5xl">
-              Rua Iperó, <span className="italic text-gold-soft">219</span>
+              Vem pra <span className="italic text-gold-soft">loja</span>
             </h2>
 
             <div className="mt-10 space-y-7">
@@ -169,7 +169,7 @@ export function Contact() {
 
           <Reveal delay={0.15} className="relative min-h-[24rem] overflow-hidden rounded-3xl border border-line">
             <iframe
-              title="Mapa da MB Style"
+              title="Mapa da Gustavo Arts"
               src={site.address.mapsEmbed}
               className="absolute inset-0 h-full w-full grayscale invert-[0.92] hue-rotate-180 contrast-[0.9]"
               loading="lazy"
@@ -199,10 +199,10 @@ export function FinalCta() {
           </p>
         </Reveal>
         <h2 className="mt-8 font-display text-[clamp(2.3rem,8vw,6.8rem)] leading-[0.95]">
-          <CharReveal text="Sua autoestima" inView />
+          <CharReveal text="Seu próximo corte" inView />
           <br />
           <span className="italic text-gold-soft">
-            <CharReveal text="começa na cadeira." inView delay={0.35} />
+            <CharReveal text="já tem cadeira." inView delay={0.35} />
           </span>
         </h2>
         <Reveal delay={0.4} className="mt-14 flex justify-center">
@@ -220,9 +220,9 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-black/40">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Wordmark />
+          <Logo variant="light" full className="h-auto w-60" />
           <p className="mt-6 max-w-xs text-sm font-light leading-relaxed text-mute">
-            {site.tagline}. {site.address.street}, {site.address.district} — {site.address.city}.
+            {site.tagline} desde {site.since}. {site.address.street}, {site.address.district} — {site.address.city}.
           </p>
         </div>
         <nav className="flex flex-col gap-3 text-sm font-light">
@@ -230,7 +230,7 @@ export function Footer() {
           {[
             ["/#servicos", "Serviços"],
             ["/#barbeiros", "Barbeiros"],
-            ["/#espaco", "O espaço"],
+            ["/loja/", "Loja"],
             ["/agendar", "Agendar"],
           ].map(([h, l]) => (
             <Link key={h} href={h} className="group w-fit text-bone/70 transition hover:text-bone">
@@ -244,7 +244,8 @@ export function Footer() {
           <span className="label mb-2 text-gold">Acesso</span>
           {[
             ["/entrar", "Minha conta"],
-            ["/painel", "Área do barbeiro"],
+            ["/conta", "Meus pedidos"],
+            ["/painel", "Área da equipe"],
             [site.instagram.url, "Instagram"],
           ].map(([h, l]) => (
             <Link key={l} href={h} className="group w-fit text-bone/70 transition hover:text-bone">
@@ -257,8 +258,8 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-6 py-5 text-xs text-mute">
-          <span>© {new Date().getFullYear()} MB Style Barbearia · Itapeva-SP</span>
-          <span>Produtor de autoestima</span>
+          <span>© {new Date().getFullYear()} Gustavo Arts · Barber &amp; Store</span>
+          <span>Desde {site.since}</span>
         </div>
       </div>
     </footer>

@@ -7,9 +7,9 @@ import { site, whatsappLink } from "@/config/site";
 import { Monogram, WhatsAppIcon } from "./brand";
 
 const quick = [
-  { label: "Quanto custa um corte?", text: "Olá! Quanto custa um corte na MB Style?" },
+  { label: "Quanto custa um corte?", text: "Olá! Quanto custa um corte na Gustavo Arts?" },
   { label: "Vocês atendem hoje?", text: "Olá! Vocês têm horário disponível hoje?" },
-  { label: "Como chego aí?", text: "Olá! Como faço para chegar na MB Style?" },
+  { label: "Como chego aí?", text: "Olá! Como faço para chegar na Gustavo Arts?" },
   { label: "Outra dúvida", text: site.whatsappMessage },
 ];
 
@@ -46,11 +46,11 @@ export function WhatsAppWidget({ raised = false }: { raised?: boolean }) {
           >
             <div className="flex items-center gap-3 border-b border-line bg-gradient-to-br from-gold/15 to-transparent p-4">
               <div className="relative">
-                <Monogram className="h-11 w-11 rounded-full bg-ink" withRing={false} />
+                <Monogram className="h-11 w-11" />
                 <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-coal bg-ok" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-semibold">MB Style</p>
+                <p className="text-sm font-semibold">Gustavo Arts</p>
                 <p className="text-xs text-mute">Respondemos pelo WhatsApp</p>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Fechar" className="rounded-full p-1.5 hover:bg-white/5">

@@ -17,10 +17,10 @@ function gcalLink(a: Appointment, barber: Barber) {
     `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
   const p = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${a.serviceName} — MB Style`,
+    text: `${a.serviceName} — Gustavo Arts`,
     dates: `${f(start)}/${f(end)}`,
     details: `Com ${barber.name}. ${brl(a.price)}.`,
-    location: `${site.address.street}, ${site.address.district}, Itapeva - SP`,
+    location: `${site.address.street}, ${site.address.district}, ${site.address.city}`,
     ctz: "America/Sao_Paulo",
   });
   return `https://calendar.google.com/calendar/render?${p}`;

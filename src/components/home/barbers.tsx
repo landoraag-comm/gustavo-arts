@@ -43,7 +43,7 @@ function BarberCard({ barber, index }: { barber: Barber; index: number }) {
             className="h-full w-full text-5xl grayscale sm:text-[5.5rem] transition duration-500 ease-out group-hover:grayscale-0"
           />
         </MaskReveal>
-        <span className="absolute left-3 top-3 font-display text-xs italic text-bone/40 sm:left-4 sm:top-4 sm:text-sm">{String(index + 1).padStart(2, "0")}</span>
+        <span className="absolute left-3 top-3 font-display text-xs text-bone/40 sm:left-4 sm:top-4 sm:text-sm">{String(index + 1).padStart(2, "0")}</span>
                 <span className="absolute inset-x-3 bottom-3 translate-y-[140%] rounded-full bg-bone py-3 text-center text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink transition-transform duration-500 group-hover:translate-y-0">
           Agendar com {first}
         </span>

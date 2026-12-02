@@ -52,7 +52,7 @@ export function BookingFlow() {
   const totalPrice = service ? priceFor(barber, service) + extras.reduce((t, e) => t + priceFor(barber, e), 0) : 0;
   const days = useMemo(() => nextDays(), []);
 
-  // pula etapas já resolvidas pelo link (ex.: /agendar?barbeiro=marcos)
+  // pula etapas já resolvidas pelo link (ex.: /agendar?barbeiro=gustavo)
   useEffect(() => {
     if (!catalogReady) return;
     // link de um adicional (ex.: ?servico=lavagem): vira adicional pré-marcado
@@ -508,7 +508,7 @@ function Summary({
           )}
           <div>
             <p className="text-[0.62rem] uppercase tracking-[0.3em] text-mute">Seu agendamento</p>
-            <p className="font-display text-lg">MB Style</p>
+            <p className="font-display text-lg">Gustavo Arts</p>
           </div>
         </div>
         {/* recortes laterais de ticket */}

@@ -10,7 +10,7 @@ export function RequestsView({ appts, team }: { appts: Appointment[]; team?: Bar
   const list = [...appts].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   return (
     <div>
-      <p className="text-[0.7rem] uppercase tracking-[0.35em] text-gold">Pedidos</p>
+      <p className="text-[0.7rem] uppercase tracking-[0.35em] text-gold">Solicitações de horário</p>
       <h1 className="mt-2 font-display text-[1.9rem] leading-tight sm:text-4xl">{team ? "Aguardando confirmação" : "Aguardando sua confirmação"}</h1>
       <p className="mt-2 max-w-lg text-sm text-mute">
         Clientes sem conta pedem o horário e ele fica reservado até você aceitar ou recusar. Ao recusar, o horário
@@ -21,7 +21,7 @@ export function RequestsView({ appts, team }: { appts: Appointment[]; team?: Bar
         {list.length === 0 && (
           <div className="rounded-2xl border border-dashed border-line p-12 text-center">
             <Inbox className="mx-auto h-8 w-8 text-gold" />
-            <p className="mt-3 text-mute">Nenhum pedido pendente. Tudo em dia.</p>
+            <p className="mt-3 text-mute">Nenhuma solicitação de horário pendente. Tudo em dia.</p>
           </div>
         )}
         <AnimatePresence>

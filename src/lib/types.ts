@@ -131,3 +131,80 @@ export interface NewBarber {
   access: "barber" | "admin";
   serviceIds: string[];
 }
+
+/* ───────────────────────── Loja (vitrine) ───────────────────────── */
+
+export type ProductCategory = "camisetas" | "moletons" | "calcas" | "bones" | "acessorios" | "cuidados";
+
+export interface Product {
+  id: string;
+  name: string;
+  description?: string;
+  category: ProductCategory;
+  /** Preço de venda. */
+  price: number;
+  /** Preço "de" (riscado), opcional — aparece como promoção. */
+  compareAt?: number | null;
+  /** Fotos: links ou fotos enviadas (data URL JPEG comprimida). A primeira é a capa. */
+  images: string[];
+  /** Tamanhos à venda, na ordem de exibição. Produto sem tamanho usa ["Único"]. */
+  sizes: string[];
+  /** Estoque por tamanho. */
+  stock: Record<string, number>;
+  /** Cor (texto livre, ex.: "Preta"). */
+  color?: string;
+  featured?: boolean;
+  /** Desativado = some da vitrine, mas continua no painel. */
+  active: boolean;
+  order: number;
+  createdAt: number;
+}
+
+export type OrderStatus = "novo" | "confirmado" | "pronto" | "concluido" | "cancelado";
+export type Fulfillment = "retirada" | "entrega";
+export type PaymentMethod = "pix" | "cartao" | "dinheiro";
+
+export interface OrderItem {
+  productId: string;
+  name: string;
+  size: string;
+  qty: number;
+  /** Preço unitário no momento do pedido. */
+  price: number;
+  /** Categoria no momento do pedido (relatórios). */
+  category?: ProductCategory;
+}
+
+export interface Order {
+  id: string;
+  /** Código curto mostrado ao cliente (ex.: GA-4F7K2Q). */
+  code: string;
+  items: OrderItem[];
+  subtotal: number;
+  deliveryFee: number;
+  total: number;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string | null;
+  clientUid: string | null;
+  fulfillment: Fulfillment;
+  address?: string | null;
+  payment: PaymentMethod;
+  notes?: string | null;
+  status: OrderStatus;
+  /** true quando as peças já foram baixadas do estoque (ao confirmar). */
+  stockApplied: boolean;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface NewOrder {
+  items: { productId: string; size: string; qty: number }[];
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  fulfillment: Fulfillment;
+  address?: string;
+  payment: PaymentMethod;
+  notes?: string;
+}

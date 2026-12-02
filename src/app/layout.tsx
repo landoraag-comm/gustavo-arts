@@ -7,31 +7,31 @@ export const metadata: Metadata = {
   // endereço público do site — usado para montar os links absolutos do preview (WhatsApp etc.)
   metadataBase: new URL("https://gustavo-arts.web.app"),
   title: {
-    default: `${site.name} — Barbearia em Itapeva`,
+    default: `${site.name} — Barber & Store`,
     template: `%s · ${site.name}`,
   },
-  description: `${site.tagline}. Barbearia em Itapeva-SP. Escolha seu barbeiro e agende online. ${site.address.street}, ${site.address.district}.`,
+  description: `${site.tagline}. Barbearia e loja de roupas desde ${site.since}: agende seu corte online e compre na vitrine da loja.`,
   icons: { icon: "/brand/icon.svg" },
   openGraph: {
-    title: `${site.name} — Barbearia em Itapeva`,
-    description: `${site.slogan} Agende seu horário online ✂️`,
+    title: `${site.name} — Barber & Store`,
+    description: `${site.slogan} Agende seu corte e confira a loja ✂️`,
     url: "/",
     siteName: site.name,
     locale: "pt_BR",
     type: "website",
     // card que aparece ao mandar o link no WhatsApp/Instagram/Facebook (1200×630)
-    images: [{ url: "/og-image.jpg?v=7", width: 1200, height: 630, alt: `${site.name} — Barbearia em Itapeva` }],
+    images: [{ url: "/og-image.jpg?v=1", width: 1200, height: 630, alt: `${site.name} — Barber & Store` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Barbearia em Itapeva`,
+    title: `${site.name} — Barber & Store`,
     description: site.slogan,
-    images: ["/og-image.jpg?v=7"],
+    images: ["/og-image.jpg?v=1"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090a",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
   // ocupa a tela toda e respeita as "áreas seguras" (barra do navegador, notch, barra de gestos)
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&family=Manrope:wght@300..800&family=Kaushan+Script&display=swap"
           rel="stylesheet"
         />
       </head>

@@ -4,16 +4,19 @@ import { addDays } from "date-fns";
 import { composeBooking, slugify } from "../booking";
 import { blankBarber, seedBarbers, seedServices } from "../seed";
 import { busyId, dateKey, workingSlots } from "../time";
-import type { Appointment, AppointmentStatus, Barber, BusySlot, Service } from "../types";
+import type { Appointment, AppointmentStatus, Barber, BusySlot, Order, OrderStatus, Product, Service } from "../types";
+import { seedProducts } from "../seed-store";
+import { StockError, composeOrder, orderCode, stockDelta } from "../store";
 import { SlotTakenError, isStaff, type DataSource, type Profile } from "./types";
 
 /**
  * Modo demonstração: tudo fica no localStorage deste navegador.
- * Dono (administrador): marcos@mbstyle.demo · barbeiros: lucas@, mateus@, david@ — senha "mbstyle".
+ * Dono (administrador): gustavo@gustavoarts.demo · barbeiros: lucas@, mateus@, david@ — senha "gustavo".
  */
 
-const KEY = "mbstyle-demo-v2";
-const DEMO_PASSWORD = "mbstyle";
+const KEY = "gustavoarts-demo-v1";
+const DEMO_PASSWORD = "gustavo";
+const DEMO_DOMAIN = "gustavoarts.demo";
 
 interface Account {
   uid: string;
@@ -28,6 +31,8 @@ interface Store {
   busy: BusySlot[];
   accounts: Account[];
   session: string | null;
+  products: Product[];
+  orders: Order[];
 }
 
 const listeners = new Set<() => void>();
@@ -105,21 +110,73 @@ function seedStore(): Store {
   });
   const accounts: Account[] = barbers.map((b) => ({
     uid: `barber-${b.id}`,
-    email: `${b.id}@mbstyle.demo`,
+    email: `${b.id}@${DEMO_DOMAIN}`,
     password: DEMO_PASSWORD,
     profile: {
       uid: `barber-${b.id}`,
       role: b.access === "admin" ? "admin" : "barber",
       name: b.name,
-      email: `${b.id}@mbstyle.demo`,
+      email: `${b.id}@${DEMO_DOMAIN}`,
       barberId: b.id,
     },
   }));
   barbers.forEach((b) => {
     b.uid = `barber-${b.id}`;
-    b.email = `${b.id}@mbstyle.demo`;
+    b.email = `${b.id}@${DEMO_DOMAIN}`;
   });
-  return { barbers, services, appointments, busy, accounts, session: null };
+  const products = structuredClone(seedProducts);
+  return { barbers, services, appointments, busy, accounts, session: null, products, orders: seedOrders(products, clients, r) };
+}
+
+/** Pedidos de exemplo dos últimos 60 dias, para o painel de vendas não abrir vazio. */
+function seedOrders(products: Product[], clients: { name: string; phone: string }[], r: () => number): Order[] {
+  const out: Order[] = [];
+  const now = Date.now();
+  const weights = products.map((p) => (p.featured ? 3 : 1));
+  const pick = () => {
+    let x = r() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < products.length; i++) if ((x -= weights[i]) <= 0) return products[i];
+    return products[0];
+  };
+  for (let day = 60; day >= 0; day--) {
+    const n = Math.floor(r() * (day < 7 ? 3 : 2.4));
+    for (let k = 0; k < n; k++) {
+      const c = clients[Math.floor(r() * clients.length)];
+      const lines = 1 + Math.floor(r() * 2.2);
+      const items = Array.from({ length: lines }, () => {
+        const p = pick();
+        return { productId: p.id, name: p.name, size: p.sizes[Math.floor(r() * p.sizes.length)], qty: r() < 0.85 ? 1 : 2, price: p.price, category: p.category };
+      });
+      const subtotal = Math.round(items.reduce((a, i) => a + i.price * i.qty, 0) * 100) / 100;
+      const entrega = r() < 0.3;
+      const fee = entrega && subtotal < 250 ? 10 : 0;
+      const created = now - day * 86_400_000 - Math.floor(r() * 9) * 3_600_000;
+      const roll = r();
+      const status: OrderStatus = day > 2 ? (roll < 0.88 ? "concluido" : "cancelado") : day > 0 ? (roll < 0.5 ? "pronto" : "confirmado") : roll < 0.7 ? "novo" : "confirmado";
+      const id = uid();
+      out.push({
+        id,
+        code: orderCode(id),
+        items,
+        subtotal,
+        deliveryFee: fee,
+        total: subtotal + fee,
+        customerName: c.name,
+        customerPhone: c.phone,
+        customerEmail: null,
+        clientUid: null,
+        fulfillment: entrega ? "entrega" : "retirada",
+        address: entrega ? "Rua das Flores, 120 — Centro" : null,
+        payment: (["pix", "pix", "cartao", "dinheiro"] as const)[Math.floor(r() * 4)],
+        notes: null,
+        status,
+        stockApplied: status !== "novo" && status !== "cancelado",
+        createdAt: created,
+        updatedAt: created,
+      });
+    }
+  }
+  return out;
 }
 
 function load(): Store {
@@ -128,6 +185,8 @@ function load(): Store {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       cache = JSON.parse(raw) as Store;
+      cache.products ??= structuredClone(seedProducts);
+      cache.orders ??= [];
       return cache;
     }
   } catch {
@@ -334,6 +393,77 @@ export const demoSource: DataSource = {
   async deleteService(id) {
     const s = load();
     s.services = s.services.filter((x) => x.id !== id);
+    save();
+  },
+
+  // ── Loja ──
+  async listProducts() {
+    return clone(load().products.filter((p) => p.active).sort((a, b) => a.order - b.order));
+  },
+  async listAllProducts() {
+    return clone([...load().products].sort((a, b) => a.order - b.order));
+  },
+  async saveProduct(p) {
+    const s = load();
+    const i = s.products.findIndex((x) => x.id === p.id);
+    if (i >= 0) s.products[i] = clone(p);
+    else s.products.push(clone(p));
+    save();
+  },
+  async deleteProduct(id) {
+    const s = load();
+    s.products = s.products.filter((x) => x.id !== id);
+    save();
+  },
+  async createOrder(no, profile) {
+    await sleep(700);
+    const s = load();
+    const base = composeOrder(no, s.products);
+    const id = uid();
+    const now = Date.now();
+    const order: Order = {
+      id,
+      code: orderCode(id),
+      ...base,
+      clientUid: profile?.role === "client" ? profile.uid : null,
+      status: "novo",
+      stockApplied: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    s.orders.push(order);
+    save();
+    return clone(order);
+  },
+  watchMyOrders(u, cb) {
+    return subscribe(() => cb(clone(load().orders.filter((o) => o.clientUid === u))));
+  },
+  async cancelMyOrder(o) {
+    if (o.status !== "novo") throw new Error("Esse pedido já foi confirmado pela loja. Fale com a gente no WhatsApp.");
+    await this.setOrderStatus(o, "cancelado");
+  },
+  watchOrders(cb) {
+    return subscribe(() => cb(clone(load().orders)));
+  },
+  async setOrderStatus(o, status) {
+    const s = load();
+    const cur = s.orders.find((x) => x.id === o.id);
+    if (!cur) return;
+    const delta = stockDelta(cur, status);
+    if (delta) {
+      for (const it of cur.items) {
+        const p = s.products.find((x) => x.id === it.productId);
+        if (p && (p.stock[it.size] ?? 0) + delta * it.qty < 0)
+          throw new StockError(`Sem estoque de ${it.name} (${it.size}) para confirmar. Ajuste o estoque em Produtos.`);
+      }
+      for (const it of cur.items) {
+        const p = s.products.find((x) => x.id === it.productId);
+        if (p) p.stock[it.size] = (p.stock[it.size] ?? 0) + delta * it.qty;
+      }
+      cur.stockApplied = delta < 0;
+    }
+    cur.status = status;
+    cur.updatedAt = Date.now();
     save();
   },
 };

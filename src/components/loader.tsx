@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { BarberPole } from "./brand";
+import { Logo } from "./brand";
 
 /** Duração mínima da tela de carregamento (ms), mesmo que o site já tenha carregado. */
 const DURATION = 1000;
@@ -15,7 +15,7 @@ const DURATION = 1000;
 let shownThisLoad = false;
 
 /**
- * Tela de carregamento: poste de barbeiro girando + barra dourada.
+ * Tela de carregamento: o logo da Gustavo Arts revelado da esquerda para a direita.
  * Aparece sempre que a página é aberta ou atualizada, por 1 segundo.
  */
 export function Loader() {
@@ -60,32 +60,18 @@ export function Loader() {
           exit={{ opacity: 0, pointerEvents: "none" }}
           transition={{ duration: 0.4 }}
         >
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex flex-col items-center px-8">
+            {/* o logo aparece como na fachada: painel claro de um lado, preto do outro */}
             <motion.div
-              initial={{ y: 16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ clipPath: "inset(0 100% 0 0)" }}
+              animate={{ clipPath: "inset(0 0% 0 0)" }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-[min(78vw,26rem)]"
             >
-              <BarberPole className="relative h-40 w-auto" />
+              <Logo variant="light" full className="h-auto w-full" />
             </motion.div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-8 font-display text-xl tracking-[0.42em] text-bone"
-            >
-              MB <span className="text-gold">STYLE</span>
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="mt-2 text-[0.62rem] uppercase tracking-[0.4em] text-mute"
-            >
-              Produtor de autoestima
-            </motion.p>
-            <div className="mt-8 h-1 w-44 overflow-hidden rounded-full bg-line">
-              <div className="h-full rounded-full bg-gold" style={{ width: `${progress * 100}%` }} />
+            <div className="mt-10 h-px w-44 overflow-hidden bg-line">
+              <div className="h-full bg-bone" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
         </motion.div>

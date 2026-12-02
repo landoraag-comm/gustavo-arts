@@ -4,6 +4,7 @@ import { Barbers } from "@/components/home/barbers";
 import { Contact, FinalCta, Footer, HowItWorks, Space } from "@/components/home/rest";
 import { Loader } from "@/components/loader";
 import { Manifesto } from "@/components/home/manifesto";
+import { StoreShowcase } from "@/components/home/store";
 import { Nav } from "@/components/nav";
 import { ServiceBand } from "@/components/ornaments";
 import { WhatsAppWidget } from "@/components/whatsapp";
@@ -20,6 +21,7 @@ export default function Home() {
         <Services />
         <Manifesto />
         <Barbers />
+        <StoreShowcase />
         <HowItWorks />
         <Space />
         <Contact />

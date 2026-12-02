@@ -2,7 +2,7 @@ import type { Service, ServiceCategory } from "./types";
 
 /**
  * Fotos padrão dos serviços — Unsplash (licença livre para uso comercial).
- * São provisórias: o ideal é o dono trocar por fotos dos cortes da própria MB Style em Painel → Catálogo.
+ * São provisórias: o ideal é o dono trocar por fotos dos cortes da própria Gustavo Arts em Painel → Catálogo.
  */
 const u = (id: string, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 0.75)}&q=70`;
 

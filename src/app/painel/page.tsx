@@ -15,7 +15,10 @@ import {
   LogOut,
   Menu,
   Moon,
+  Package,
+  ReceiptText,
   Scissors,
+  ShoppingBag,
   Sun,
   UserRound,
   Users,
@@ -35,12 +38,15 @@ import { TeamView } from "@/components/panel/team";
 import { CatalogView } from "@/components/panel/catalog";
 import { ClientsView } from "@/components/panel/clients";
 import { Modal } from "@/components/panel/kit";
+import { ProductsView } from "@/components/panel/products";
+import { OrdersView } from "@/components/panel/orders";
+import { SalesView } from "@/components/panel/sales";
 import { data } from "@/lib/data";
 import { dateKey } from "@/lib/time";
 import { isUpcoming } from "@/lib/stats";
-import type { Appointment, Barber, BusySlot } from "@/lib/types";
+import type { Appointment, Barber, BusySlot, Order, Product } from "@/lib/types";
 
-type Tab = "visao" | "geral" | "agenda" | "pedidos" | "clientes" | "equipe" | "catalogo" | "horarios" | "perfil";
+type Tab = "visao" | "geral" | "agenda" | "pedidos" | "clientes" | "equipe" | "catalogo" | "horarios" | "perfil" | "vendas" | "loja" | "produtos";
 interface TabDef {
   id: Tab;
   label: string;
@@ -51,16 +57,20 @@ const T: Record<Tab, TabDef> = {
   visao: { id: "visao", label: "Visão geral", icon: BarChart3 },
   geral: { id: "geral", label: "Agenda geral", icon: LayoutGrid },
   agenda: { id: "agenda", label: "Minha agenda", icon: CalendarRange },
-  pedidos: { id: "pedidos", label: "Pedidos", icon: Inbox },
+  pedidos: { id: "pedidos", label: "Solicitações", icon: Inbox },
   clientes: { id: "clientes", label: "Clientes", icon: Users },
   equipe: { id: "equipe", label: "Equipe", icon: UsersRound },
   catalogo: { id: "catalogo", label: "Catálogo", icon: Scissors },
   horarios: { id: "horarios", label: "Horários", icon: Clock4 },
   perfil: { id: "perfil", label: "Perfil", icon: UserRound },
+  vendas: { id: "vendas", label: "Vendas", icon: ReceiptText },
+  loja: { id: "loja", label: "Pedidos da loja", icon: ShoppingBag },
+  produtos: { id: "produtos", label: "Produtos", icon: Package },
 };
 
 const ADMIN_GROUPS: { title: string; tabs: Tab[] }[] = [
   { title: "Barbearia", tabs: ["visao", "geral", "pedidos", "clientes", "equipe", "catalogo"] },
+  { title: "Loja", tabs: ["vendas", "loja", "produtos"] },
   { title: "Você", tabs: ["agenda", "horarios", "perfil"] },
 ];
 const BARBER_GROUPS: { title: string; tabs: Tab[] }[] = [{ title: "", tabs: ["agenda", "pedidos", "clientes", "horarios", "perfil"] }];
@@ -68,7 +78,7 @@ const BARBER_GROUPS: { title: string; tabs: Tab[] }[] = [{ title: "", tabs: ["ag
 /** Histórico mínimo carregado (cobre "este mês" comparado ao mês anterior). */
 const BASE_HISTORY = 62;
 
-const THEME_KEY = "mbstyle-painel-tema";
+const THEME_KEY = "gustavoarts-painel-tema";
 
 /** Tema do painel (escuro ou claro), lembrado neste navegador. */
 function usePanelTheme() {
@@ -119,6 +129,8 @@ export default function PainelPage() {
   const [busy, setBusy] = useState<BusySlot[]>([]);
   const [team, setTeam] = useState<Barber[]>([]);
   const [theme, toggleTheme] = usePanelTheme();
+  const [orders, setOrders] = useState<Order[] | null>(null);
+  const [allProducts, setAllProducts] = useState<Product[] | null>(null);
   const [historyFrom, setHistoryFrom] = useState(() => dateKey(addDays(new Date(), -BASE_HISTORY)));
 
   const to = useMemo(() => dateKey(addDays(new Date(), 60)), []);
@@ -141,6 +153,21 @@ export default function PainelPage() {
     else setTeam(barbers);
   }, [isAdmin, barbers, reloadTeam]);
 
+  // loja: só o dono vê pedidos e produtos
+  const reloadProducts = useCallback(async () => {
+    if (isAdmin) setAllProducts(await data.listAllProducts());
+  }, [isAdmin]);
+  useEffect(() => {
+    if (!isAdmin) return;
+    reloadProducts();
+    return data.watchOrders(setOrders);
+  }, [isAdmin, reloadProducts]);
+  // estoque muda quando um pedido é confirmado/cancelado
+  const stockSig = (orders ?? []).map((o) => o.id + o.stockApplied).join();
+  useEffect(() => {
+    if (isAdmin && orders) reloadProducts();
+  }, [stockSig]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const barber = (isAdmin ? team : barbers).find((b) => b.id === profile?.barberId) ?? null;
 
   // agendamentos: o dono vê os de todos; o barbeiro, só os dele
@@ -160,7 +187,8 @@ export default function PainelPage() {
   const mine = isAdmin && barber ? appts.filter((a) => a.barberId === barber.id) : appts;
   const pending = appts.filter((a) => a.status === "pending" && isUpcoming(a));
   const groups = isAdmin ? ADMIN_GROUPS : BARBER_GROUPS;
-  const mobileMain: Tab[] = isAdmin ? ["visao", "geral", "agenda", "pedidos"] : ["agenda", "pedidos", "clientes", "horarios", "perfil"];
+  const mobileMain: Tab[] = isAdmin ? ["visao", "agenda", "pedidos", "loja"] : ["agenda", "pedidos", "clientes", "horarios", "perfil"];
+  const newOrders = (orders ?? []).filter((o) => o.status === "novo").length;
 
   if (!barber || !tab)
     return (
@@ -178,14 +206,15 @@ export default function PainelPage() {
     window.scrollTo({ top: 0 });
   };
 
-  const badge = (t: Tab) => t === "pedidos" && pending.length > 0;
+  const badgeCount = (t: Tab) => (t === "pedidos" ? pending.length : t === "loja" ? newOrders : 0);
+  const badge = (t: Tab) => badgeCount(t) > 0;
 
   return (
     <div data-theme={theme} className="min-h-dvh bg-ink text-bone lg:pl-64">
       {/* barra lateral (desktop) */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-line bg-coal p-6 lg:flex">
         <Link href="/">
-          <Wordmark />
+          <Wordmark sub="Painel" />
         </Link>
         <nav className="no-scrollbar mt-10 min-h-0 flex-1 space-y-6 overflow-y-auto">
           {groups.map((g) => (
@@ -210,7 +239,7 @@ export default function PainelPage() {
                       <span className="relative flex-1 text-left">{!isAdmin && id === "agenda" ? "Agenda" : t.label}</span>
                       {badge(id) && (
                         <span className="relative flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1.5 text-[0.65rem] font-bold text-ink">
-                          {pending.length}
+                          {badgeCount(id)}
                         </span>
                       )}
                     </button>
@@ -272,6 +301,9 @@ export default function PainelPage() {
             {tab === "catalogo" && isAdmin && <CatalogView team={team} onTeamChanged={reloadTeam} />}
             {tab === "horarios" && <AvailabilityView key={barber.id + JSON.stringify(barber.weekly)} barber={barber} onSaved={reloadTeam} />}
             {tab === "perfil" && <ProfileView key={barber.id} barber={barber} onSaved={reloadTeam} />}
+            {tab === "vendas" && isAdmin && <SalesView orders={orders} products={allProducts} />}
+            {tab === "loja" && isAdmin && <OrdersView orders={orders} />}
+            {tab === "produtos" && isAdmin && <ProductsView products={allProducts} onChanged={reloadProducts} />}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -285,7 +317,7 @@ export default function PainelPage() {
               {tab === id && <motion.span layoutId="bottom-tab" className="absolute inset-0 rounded-full bg-gold" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
               <t.icon className={clsx("relative h-5 w-5", tab === id ? "text-ink" : "text-bone/60")} />
               <span className={clsx("relative truncate", tab === id ? "font-semibold text-ink" : "text-bone/60")}>
-                {id === "agenda" ? "Agenda" : id === "visao" ? "Visão" : id === "geral" ? "Geral" : t.label}
+                {id === "agenda" ? "Agenda" : id === "visao" ? "Visão" : id === "geral" ? "Geral" : id === "pedidos" ? "Solicit." : id === "loja" ? "Loja" : t.label}
               </span>
               {badge(id) && <span className="absolute right-3 top-1 h-2 w-2 rounded-full bg-ember" />}
             </button>
@@ -301,7 +333,7 @@ export default function PainelPage() {
       </nav>
       <Modal open={more} onClose={() => setMore(false)} title="Menu">
         <div className="grid grid-cols-2 gap-2">
-          {(["clientes", "equipe", "catalogo", "horarios", "perfil"] as Tab[]).map((id) => {
+          {(["geral", "clientes", "equipe", "catalogo", "vendas", "produtos", "horarios", "perfil"] as Tab[]).map((id) => {
             const t = T[id];
             return (
               <button key={id} onClick={() => go(id)} className={clsx("flex items-center gap-3 rounded-2xl border p-4 text-sm", tab === id ? "border-gold bg-gold/10" : "border-line")}>

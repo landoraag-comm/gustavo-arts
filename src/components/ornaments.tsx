@@ -1,10 +1,10 @@
 /**
- * Ilustrações decorativas da MB Style (desenho próprio, traço fino em dourado).
+ * Ilustrações decorativas da Gustavo Arts (desenho próprio, traço fino em creme).
  * Ficam atrás do conteúdo com opacidade baixa — dão clima de barbearia clássica sem pesar.
  */
 import { clsx } from "clsx";
 
-const G = "#c9a35c";
+const G = "#d9ccb4";
 
 /** Cadeira de barbeiro clássica. */
 export function BarberChair({ className }: { className?: string }) {
@@ -79,11 +79,11 @@ export function Emblem({ className }: { className?: string }) {
       {/* textos */}
       <path id="emb-top" d="M 60 160 A 100 100 0 0 1 260 160" stroke="none" />
       <path id="emb-bot" d="M 52 168 A 108 108 0 0 0 268 168" stroke="none" />
-      <text fill={G} stroke="none" fontFamily="Bodoni Moda, Didot, serif" fontSize="20" letterSpacing="6">
-        <textPath href="#emb-top" startOffset="50%" textAnchor="middle">MB STYLE</textPath>
+      <text fill={G} stroke="none" fontFamily="Archivo, Arial, sans-serif" fontSize="20" letterSpacing="6">
+        <textPath href="#emb-top" startOffset="50%" textAnchor="middle">GUSTAVO ARTS</textPath>
       </text>
-      <text fill={G} stroke="none" fontFamily="Jost, sans-serif" fontSize="11" letterSpacing="5">
-        <textPath href="#emb-bot" startOffset="50%" textAnchor="middle">BARBEARIA · ITAPEVA · SP</textPath>
+      <text fill={G} stroke="none" fontFamily="Montserrat, sans-serif" fontSize="11" letterSpacing="5">
+        <textPath href="#emb-bot" startOffset="50%" textAnchor="middle">BARBER & STORE · DESDE 2012</textPath>
       </text>
       <path d="M120 318 L 160 300 L 200 318 L 160 336 Z" strokeWidth="1.4" />
     </svg>
@@ -107,7 +107,7 @@ export function OrnamentDivider({ className }: { className?: string }) {
 
 /** Faixa com os serviços correndo devagar (só transform — leve). */
 export function ServiceBand() {
-  const words = ["Corte social", "Degradê", "Navalhado", "Barba na toalha quente", "Barba navalhada", "Tesoura", "Lavagem pós-corte", "Pigmentação", "Platinado"];
+  const words = ["Degradê", "Navalhado", "Barba na toalha quente", "Camisetas da casa", "Corte social", "Moletons", "Freestyle", "Bonés", "Pomada matte", "Platinado"];
   const row = (
     <span className="flex shrink-0 items-center gap-5 pr-5">
       {words.map((w) => (

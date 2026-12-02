@@ -20,6 +20,7 @@ import {
   getFirestore,
   onSnapshot,
   query,
+  runTransaction,
   setDoc,
   updateDoc,
   where,
@@ -29,7 +30,8 @@ import { firebaseWebConfig } from "@/config/firebase";
 import { composeBooking, slugify } from "../booking";
 import { blankBarber, seedServices } from "../seed";
 import { busyId } from "../time";
-import type { Appointment, Barber, BusySlot, Service } from "../types";
+import type { Appointment, Barber, BusySlot, Order, Product, Service } from "../types";
+import { StockError, composeOrder, orderCode, stockDelta } from "../store";
 import { SlotTakenError, isStaff, type DataSource, type Profile } from "./types";
 
 export const firebaseConfig = firebaseWebConfig;
@@ -316,5 +318,79 @@ export const firebaseSource: DataSource = {
   },
   async deleteService(id) {
     await deleteDoc(doc(fb().db, "services", id));
+  },
+
+  // ── Loja ──
+  async listProducts() {
+    const snap = await getDocs(query(collection(fb().db, "products"), where("active", "==", true)));
+    return snap.docs.map((d) => withId<Product>(d.id, d.data())).sort((a, b) => a.order - b.order);
+  },
+  async listAllProducts() {
+    const snap = await getDocs(collection(fb().db, "products"));
+    return snap.docs.map((d) => withId<Product>(d.id, d.data())).sort((a, b) => a.order - b.order);
+  },
+  async saveProduct(p) {
+    await setDoc(doc(fb().db, "products", p.id), strip(p));
+  },
+  async deleteProduct(id) {
+    await deleteDoc(doc(fb().db, "products", id));
+  },
+  async createOrder(no, profile) {
+    const { db } = fb();
+    const ids = [...new Set(no.items.map((i) => i.productId))];
+    const products = (await Promise.all(ids.map((id) => getDoc(doc(db, "products", id)))))
+      .filter((s) => s.exists())
+      .map((s) => withId<Product>(s.id, s.data()));
+    const base = composeOrder(no, products);
+    const ref = doc(collection(db, "orders"));
+    const now = Date.now();
+    const order: Order = {
+      id: ref.id,
+      code: orderCode(ref.id),
+      ...base,
+      clientUid: profile?.role === "client" ? profile.uid : null,
+      status: "novo",
+      stockApplied: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await setDoc(ref, strip(order));
+    return order;
+  },
+  watchMyOrders(uid, cb) {
+    const q = query(collection(fb().db, "orders"), where("clientUid", "==", uid));
+    return onSnapshot(q, (s) => cb(s.docs.map((d) => withId<Order>(d.id, d.data()))));
+  },
+  async cancelMyOrder(o) {
+    if (o.status !== "novo") throw new Error("Esse pedido já foi confirmado pela loja. Fale com a gente no WhatsApp.");
+    await updateDoc(doc(fb().db, "orders", o.id), { status: "cancelado", updatedAt: Date.now() });
+  },
+  watchOrders(cb) {
+    return onSnapshot(collection(fb().db, "orders"), (s) => cb(s.docs.map((d) => withId<Order>(d.id, d.data()))));
+  },
+  async setOrderStatus(o, status) {
+    const { db } = fb();
+    const oref = doc(db, "orders", o.id);
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(oref);
+      if (!snap.exists()) throw new Error("Pedido não encontrado.");
+      const cur = withId<Order>(snap.id, snap.data());
+      const delta = stockDelta(cur, status);
+      if (delta) {
+        const pids = [...new Set(cur.items.map((i) => i.productId))];
+        const prods = await Promise.all(pids.map((id) => tx.get(doc(db, "products", id))));
+        const stock: Record<string, Record<string, number>> = {};
+        prods.forEach((p) => p.exists() && (stock[p.id] = { ...((p.data() as Product).stock ?? {}) }));
+        for (const it of cur.items) {
+          const st = stock[it.productId];
+          if (!st) continue; // produto apagado: só muda o status
+          const next = (st[it.size] ?? 0) + delta * it.qty;
+          if (next < 0) throw new StockError(`Sem estoque de ${it.name} (${it.size}) para confirmar. Ajuste o estoque em Produtos.`);
+          st[it.size] = next;
+        }
+        Object.entries(stock).forEach(([id, st]) => tx.update(doc(db, "products", id), { stock: st }));
+      }
+      tx.update(oref, { status, stockApplied: delta ? delta < 0 : cur.stockApplied, updatedAt: Date.now() });
+    });
   },
 };

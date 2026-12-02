@@ -2,7 +2,7 @@ import type { Barber, DaySchedule, Service, Weekday } from "./types";
 
 /**
  * Dados iniciais.
- * - Catálogo: preços que já existiam na agenda da MB Style + novos tipos de corte e barba
+ * - Catálogo: catálogo base de cortes, barbas e combos
  *   (valores sugeridos — o dono ajusta em Painel → Catálogo).
  * - Horário padrão de todo barbeiro novo: segunda a sábado, das 8h às 18h, de uma em uma hora.
  */
@@ -95,10 +95,10 @@ export function blankBarber(id: string, name: string): Barber {
 /** Equipe de exemplo — usada só no modo demonstração. */
 export const seedBarbers: Barber[] = [
   {
-    ...blankBarber("marcos", "Marcos Antunes"),
-    role: "Barbeiro chefe",
+    ...blankBarber("gustavo", "Gustavo"),
+    role: "Fundador · barbeiro",
     access: "admin",
-    bio: "Precisão no degradê e olhar de quem entende de estilo. Aqui o corte é sobre autoestima.",
+    bio: "Desde 2012 na cadeira. Degradê no detalhe, navalha firme e o olho de quem também veste a rua.",
     specialties: ["Degradê", "Navalhado", "Visagismo"],
     prices: { degrade: 45, navalhado: 50 },
     order: 1,

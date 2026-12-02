@@ -5,6 +5,10 @@ import type {
   BusySlot,
   NewBarber,
   NewBooking,
+  NewOrder,
+  Order,
+  OrderStatus,
+  Product,
   Service,
 } from "../types";
 
@@ -74,6 +78,23 @@ export interface DataSource {
   setBarberAccess(barber: Barber, access: "barber" | "admin", active: boolean): Promise<void>;
   saveService(s: Service): Promise<void>;
   deleteService(id: string): Promise<void>;
+
+  // ── Loja ──
+  /** Produtos ativos (vitrine). */
+  listProducts(): Promise<Product[]>;
+  /** Todos os produtos, inclusive desativados (administrativo). */
+  listAllProducts(): Promise<Product[]>;
+  saveProduct(p: Product): Promise<void>;
+  deleteProduct(id: string): Promise<void>;
+  /** Cria o pedido com preços e estoque atuais. Sempre nasce "novo" (o dono confirma). */
+  createOrder(o: NewOrder, profile: Profile | null): Promise<Order>;
+  watchMyOrders(uid: string, cb: (o: Order[]) => void): Unsubscribe;
+  /** Cliente cancela o próprio pedido enquanto ainda é "novo". */
+  cancelMyOrder(o: Order): Promise<void>;
+  /** Dono: todos os pedidos. */
+  watchOrders(cb: (o: Order[]) => void): Unsubscribe;
+  /** Dono: muda o status. Confirmar baixa o estoque; cancelar devolve. */
+  setOrderStatus(o: Order, status: OrderStatus): Promise<void>;
 }
 
 export class SlotTakenError extends Error {

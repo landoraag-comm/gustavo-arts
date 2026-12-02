@@ -182,9 +182,9 @@ function EntrarInner() {
           {data.mode === "demo" && (
             <div className="mt-8 rounded-2xl border border-dashed border-gold/30 p-4 text-xs leading-relaxed text-mute">
               <p className="mb-1 font-semibold uppercase tracking-widest text-gold">Modo demonstração</p>
-              Dono (vê tudo): <code className="text-bone">marcos@mbstyle.demo</code>. Barbeiros: <code className="text-bone">lucas@</code>,{" "}
-              <code className="text-bone">mateus@</code>, <code className="text-bone">david@mbstyle.demo</code>. Senha de todos:{" "}
-              <code className="text-bone">mbstyle</code>. Contas de cliente criadas aqui ficam só neste navegador.
+              Dono (vê tudo): <code className="text-bone">gustavo@gustavoarts.demo</code>. Barbeiros: <code className="text-bone">lucas@</code>,{" "}
+              <code className="text-bone">mateus@</code>, <code className="text-bone">david@gustavoarts.demo</code>. Senha de todos:{" "}
+              <code className="text-bone">gustavo</code>. Contas de cliente criadas aqui ficam só neste navegador.
             </div>
           )}
         </motion.div>

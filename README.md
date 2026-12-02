@@ -1,6 +1,6 @@
-# MB Style — site e agendamento
+# Gustavo Arts — Barber & Store
 
-Site da **MB Style Barbearia** (Rua Iperó, 219 · Vila Nova · Itapeva-SP · [@mb.style01](https://www.instagram.com/mb.style01/)) com agendamento online por barbeiro.
+Site da **Gustavo Arts — Barber & Store** (desde 2012): agendamento online por barbeiro + loja (vitrine, sacola e pedidos) com painel administrativo.
 
 Next.js 15 · TypeScript · Tailwind CSS 4 · Framer Motion · Firebase (Auth + Firestore)
 
@@ -15,6 +15,21 @@ Next.js 15 · TypeScript · Tailwind CSS 4 · Framer Motion · Firebase (Auth + 
 | `/conta` | cliente logado | Próximos horários, histórico, cancelar |
 | `/painel` | barbeiros | Agenda do dia, lançar cliente (balcão/telefone), aceitar/recusar pedidos, marcar atendido/faltou, bloquear horários, clientes, horários da semana, folgas, perfil com foto e preços |
 | `/painel` (dono) | administrador | Tudo acima **mais**: Visão geral (dashboards), Agenda geral (todos lado a lado), Equipe (cadastrar barbeiros com foto e login), Catálogo (serviços e preço de cada barbeiro) |
+
+### Loja
+
+| Página | O que faz |
+|---|---|
+| `/loja` | Vitrine com filtros por categoria, busca e ordenação; selos de promoção, últimas peças e esgotado |
+| `/loja/produto?id=…` | Fotos, tamanhos com estoque, quantidade, "Adicionar à sacola", dúvida no WhatsApp |
+| Sacola (menu) | Gaveta lateral com quantidades, barra de entrega grátis e "Finalizar pedido" |
+| `/loja/finalizar` | Dados, retirada ou entrega, Pix / cartão / dinheiro. Cria o pedido e oferece enviar no WhatsApp |
+| `/conta` | O cliente logado acompanha os pedidos e pode cancelar enquanto estiver "novo" |
+| Painel → **Vendas** | Faturamento, ticket, peças, a receber, gráfico por dia e categoria, mais vendidos, pagamento, tamanhos, estoque baixo |
+| Painel → **Pedidos da loja** | Novo → Confirmado (baixa o estoque) → Pronto → Concluído; cancelar devolve o estoque; mensagem pronta para o cliente no WhatsApp |
+| Painel → **Produtos** | Cadastro com até 5 fotos, preço "de/por", tamanhos e estoque por tamanho, destaque e mostrar/esconder. "Importar 10 exemplos" quando a loja está vazia |
+
+Sem pagamento online: o pedido chega como "novo" e a loja confirma com o cliente. Taxa de entrega, entrega grátis e chave Pix ficam em `src/config/site.ts` → `store`.
 
 ### Dashboards do dono
 
@@ -40,7 +55,7 @@ npm install
 npm run dev
 ```
 
-Sem a configuração do Firebase o site roda em **modo demonstração** (dados só no navegador). Logins de teste: dono `marcos@mbstyle.demo`; barbeiros `lucas@`, `mateus@`, `david@mbstyle.demo` — senha `mbstyle`.
+Sem a configuração do Firebase o site roda em **modo demonstração** (dados só no navegador). Logins de teste: dono `gustavo@gustavoarts.demo`; barbeiros `lucas@`, `mateus@`, `david@gustavoarts.demo` — senha `gustavo`.
 
 ## Ligar o Firebase (tudo pelo Codespace)
 

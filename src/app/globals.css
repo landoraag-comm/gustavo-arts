@@ -1,24 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #09090a;
-  --color-coal: #0f0f11;
-  --color-graphite: #17171a;
-  --color-smoke: #222226;
-  --color-line: rgb(238 231 218 / 0.09);
-  --color-gold: #b8955a;
-  --color-gold-soft: #d6bd8c;
-  --color-gold-deep: #8f6f33;
-  --color-bone: #eee7da;
-  --color-mute: #9a958c;
-  --color-ember: #e8823a;
+  /* Gustavo Arts — preto e branco da fachada, creme da navalha, vermelho de detalhe */
+  --color-ink: #0a0a0a;
+  --color-coal: #111111;
+  --color-graphite: #191919;
+  --color-smoke: #242424;
+  --color-line: rgb(244 240 233 / 0.1);
+  --color-paper: #efeae1;
+  --color-gold: #d9ccb4;
+  --color-gold-soft: #efe7d8;
+  --color-gold-deep: #a8956f;
+  --color-bone: #f4f0e9;
+  --color-mute: #9c978e;
+  --color-ember: #c8312b;
   --color-ok: #7fbf8e;
   --color-warn: #e2b55b;
-  --color-bad: #d9725f;
+  --color-bad: #e0624f;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
-  --font-logo: "Bodoni Moda", "Didot", serif;
+  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+  --font-logo: "Kaushan Script", cursive;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -72,21 +75,37 @@ body {
   }
 }
 
-/* Títulos: Fraunces, entrelinha justa */
+/* Títulos: Montserrat pesada — a mesma família geométrica do "BARBER & STORE" do letreiro */
 .font-display {
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-feature-settings: "liga", "kern", "lnum";
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-feature-settings: "kern", "lnum";
 }
 h1.font-display,
 h2.font-display {
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+/* O destaque em itálico dos títulos vira a assinatura em script — o mesmo traço do logo */
+.font-display .italic,
+.font-display.italic,
+.font-script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.font-display .italic {
+  font-size: 1.1em;
+  line-height: 0.85;
+  padding-right: 0.08em;
 }
 .label {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
 }
@@ -110,7 +129,7 @@ h2.font-display {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background-color: #0b1113;
+  background-color: #0b0b0b;
 }
 /* textura: entra suave logo abaixo do topo */
 .backdrop::before {
@@ -138,7 +157,38 @@ h2.font-display {
 
 /* faixa listrada de poste de barbeiro (detalhe decorativo) */
 .pole-stripes {
-  background: repeating-linear-gradient(-45deg, var(--color-gold) 0 10px, var(--color-bone) 10px 20px, var(--color-ink) 20px 30px);
+  background: repeating-linear-gradient(-45deg, var(--color-ember) 0 10px, var(--color-bone) 10px 20px, var(--color-ink) 20px 30px);
+}
+
+/* ── Menu dividido como a fachada: painel claro até o corte do logo, preto no resto ──
+   --logo-w = largura do logo; --pad = recuo do logo; o corte fica em 34,23% do logo. */
+.facade-split {
+  --logo-w: 128px;
+  --pad: 1.25rem;
+  background: rgb(10 10 10 / 0.94);
+}
+/* no celular o menu é todo escuro com o logo branco; o corte da fachada aparece do tablet para cima */
+.facade-split .logo-split { display: none; }
+@media (min-width: 640px) {
+  .facade-split .logo-light { display: none; }
+  .facade-split .logo-split { display: block; }
+  .facade-split {
+  background:
+    linear-gradient(90deg, var(--color-paper) 0 calc(var(--pad) + var(--logo-w) * 0.3423), transparent 0),
+    rgb(10 10 10 / 0.94);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  }
+}
+@media (min-width: 640px) {
+  .facade-split { --logo-w: 150px; --pad: 1.5rem; }
+}
+.facade-split .facade-logo { width: var(--logo-w); margin-left: var(--pad); }
+
+/* textura de reboco claro (painel branco da fachada) */
+.paper {
+  background-color: var(--color-paper);
+  color: #0a0a0a;
 }
 
 /* ── Cores das séries dos gráficos (validadas para daltonismo) ── */
@@ -151,24 +201,24 @@ h2.font-display {
   --series-6: #008300;
   --series-7: #9085e9;
   --series-8: #e66767;
-  --heat: #d6bd8c;
+  --heat: #d9ccb4;
 }
 
 /* ── Tema claro do painel (botão sol/lua no menu) ──
    Troca as mesmas variáveis do tema; todas as classes do painel continuam valendo. */
 [data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f4f1ec;
+  --color-ink: #f3f0ea;
   --color-coal: #ffffff;
   --color-graphite: #f1ede6;
   --color-smoke: #e6e1d8;
   --color-line: rgb(40 32 22 / 0.12);
-  --color-gold: #9a7638;
-  --color-gold-soft: #7d5e2a;
-  --color-gold-deep: #6b5023;
-  --color-bone: #1c1915;
+  --color-gold: #1d1b18;
+  --color-gold-soft: #3b3731;
+  --color-gold-deep: #000000;
+  --color-bone: #161412;
   --color-mute: #6d665b;
-  --color-ember: #cf5f17;
+  --color-ember: #b3281f;
   --color-ok: #2e8547;
   --color-warn: #a36f0c;
   --color-bad: #bf452d;
@@ -180,7 +230,7 @@ h2.font-display {
   --series-6: #008300;
   --series-7: #6250d6;
   --series-8: #e34948;
-  --heat: #9a7638;
+  --heat: #6b6255;
   background: var(--color-ink);
   color: var(--color-bone);
 }

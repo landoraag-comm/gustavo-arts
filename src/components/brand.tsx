@@ -2,124 +2,166 @@
 
 import { clsx } from "clsx";
 import { useId } from "react";
+import { BARBER_STORE, DESDE, MUSTACHE, RAZOR, REG_R, SCRIPT } from "./logo-paths";
 
 /**
- * Monograma MB — versão vetorial provisória inspirada na marca.
- * Quando tiver o arquivo oficial, salve em /public/brand/logo.svg (ou .png)
- * e troque este componente por <img src="/brand/logo.svg" />.
+ * Logo oficial da Gustavo Arts (vetor do arquivo GustavoArts-logo-vetorial-clean.svg).
+ *
+ * O logo da fachada é "cortado": a parte da esquerda (até x = 303,5 no desenho) é preta sobre
+ * o painel claro, e o resto é branco sobre o painel preto. O componente reproduz isso:
+ *  - variant="split": esquerda escura + direita clara (use sobre um fundo também dividido)
+ *  - variant="light": tudo claro (sobre fundo escuro)
+ *  - variant="dark": tudo escuro (sobre fundo claro)
+ *
+ * `full` inclui a navalha com "BARBER & STORE" e "DESDE 2012"; sem ela fica só a assinatura.
  */
-export function Monogram({ className, withRing = true }: { className?: string; withRing?: boolean }) {
-  // id único por logo: com dois logos na página (um escondido), o degradê não some
-  const gid = `mb-gold-${useId().replace(/:/g, "")}`;
+
+/** Onde fica o corte, em fração da largura — usado para alinhar o painel claro do menu. */
+export const LOGO_SPLIT = { script: (303.5 - 18) / 834, full: (303.5 - 17) / 839 };
+/** Proporção largura/altura. */
+export const LOGO_RATIO = { script: 834 / 216, full: 839 / 310 };
+
+const DARK = "#0a0a0a";
+const LIGHT = "#f4f0e9";
+
+export function Logo({
+  variant = "light",
+  full = false,
+  className,
+  title = "Gustavo Arts — Barber & Store",
+}: {
+  variant?: "split" | "light" | "dark";
+  full?: boolean;
+  className?: string;
+  title?: string;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const left = variant === "light" ? LIGHT : DARK;
+  const right = variant === "dark" ? DARK : LIGHT;
+  // texto dentro da navalha: contrasta com a navalha
+  const onRazor = right === LIGHT ? DARK : LIGHT;
+  const viewBox = full ? "17 22 839 310" : "18 24 834 216";
   return (
-    <svg viewBox="0 0 120 120" className={className} aria-label="MB Style" role="img">
+    <svg viewBox={viewBox} className={className} role="img" aria-label={title}>
       <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f0d9a6" />
-          <stop offset=".5" stopColor="#c9a35c" />
-          <stop offset="1" stopColor="#8f6f33" />
-        </linearGradient>
+        <clipPath id={`l${uid}`}>
+          <rect x="0" y="0" width="303.5" height="345" />
+        </clipPath>
+        <clipPath id={`r${uid}`}>
+          <rect x="303.5" y="0" width="600" height="345" />
+        </clipPath>
       </defs>
-      {withRing && (
+      <path d={SCRIPT} fillRule="evenodd" fill={left} clipPath={`url(#l${uid})`} />
+      <path d={SCRIPT} fillRule="evenodd" fill={right} clipPath={`url(#r${uid})`} />
+      <circle cx="837" cy="49" r="11" fill="none" stroke={right} strokeWidth="2.2" />
+      <path d={REG_R} fillRule="evenodd" fill={right} />
+      {full && (
         <>
-          <path d="M 42 14 A 48 48 0 1 0 78 14" fill="none" stroke={`url(#${gid})`} strokeWidth="1.4" />
-          {/* mini poste no topo */}
-          <g transform="translate(55 4)">
-            <rect x="1" y="3" width="8" height="18" rx="2" fill="var(--color-ink)" stroke={`url(#${gid})`} strokeWidth="1" />
-            <path d="M2 7l6-3M2 11l6-3M2 15l6-3M2 19l6-3" stroke={`url(#${gid})`} strokeWidth="1.2" />
-            <circle cx="5" cy="2" r="2" fill={`url(#${gid})`} />
-          </g>
+          <path d={RAZOR} fillRule="evenodd" fill={right} />
+          <path d={BARBER_STORE} fill={onRazor} />
+          <path d={DESDE} fill={right} />
         </>
       )}
-      <text
-        x="60"
-        y="74"
-        textAnchor="middle"
-        fontFamily="Bodoni Moda, Didot, serif"
-        fontSize="44"
-        fontWeight="500"
-        letterSpacing="-2"
-      >
-        <tspan fill="var(--color-bone)">M</tspan>
-        <tspan fill={`url(#${gid})`}>B</tspan>
-      </text>
-      <text
-        x="60"
-        y="90"
-        textAnchor="middle"
-        fontFamily="Manrope, sans-serif"
-        fontSize="7"
-        letterSpacing="5"
-        fill={`url(#${gid})`}
-      >
-        STYLE
-      </text>
     </svg>
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+/** Bigode do logo — ícone curto (favicon, avatar da loja no WhatsApp etc.). */
+export function Mustache({ className, color = "currentColor" }: { className?: string; color?: string }) {
   return (
-    <span className={clsx("inline-flex items-center gap-2.5", className)}>
-      <Monogram className="h-9 w-9" />
-      <span className="leading-none">
-        <span className="block font-display text-[1.05rem] font-medium uppercase tracking-[0.22em] text-bone">
-          MB Style
-        </span>
-        <span className="mt-1 block text-[0.55rem] uppercase tracking-[0.42em] text-mute">Barbearia</span>
-      </span>
+    <svg viewBox="476 32 138 40" className={className} aria-hidden>
+      <path d={MUSTACHE} fill={color} />
+    </svg>
+  );
+}
+
+/** Selo redondo: bigode claro num círculo escuro. */
+export function Monogram({ className }: { className?: string; withRing?: boolean }) {
+  return (
+    <span className={clsx("inline-flex items-center justify-center rounded-full bg-[#0a0a0a] ring-1 ring-white/15", className)} aria-label="Gustavo Arts">
+      <Mustache className="w-[62%]" color={LIGHT} />
     </span>
   );
 }
 
-/** Poste de barbeiro animado (tela de carregamento e detalhes). */
+/** Assinatura clara + rótulo — menus do painel, rodapé. */
+export function Wordmark({ className, sub }: { className?: string; sub?: string }) {
+  return (
+    <span className={clsx("inline-flex flex-col items-start leading-none", className)}>
+      <Logo variant="light" className="h-8 w-auto" />
+      {sub && <span className="mt-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.42em] text-mute">{sub}</span>}
+    </span>
+  );
+}
+
+/** Navalha aberta (ilustração de traço — detalhes e tela de entrada). */
+export function StraightRazor({ className }: { className?: string }) {
+  const id = `rz-${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 220 80" className={className} aria-hidden>
+      <defs>
+        <linearGradient id={id} x1="0" x2="1">
+          <stop offset="0" stopColor="#bdb6aa" />
+          <stop offset=".5" stopColor="#f4f0e9" />
+          <stop offset="1" stopColor="#9d968a" />
+        </linearGradient>
+      </defs>
+      <path d="M8 40 Q 60 22 128 30 L 212 34 Q 216 40 212 46 L 128 50 Q 60 58 8 40 Z" fill="#1a1a1a" stroke="#f4f0e9" strokeOpacity=".25" />
+      <path d="M118 30 L 212 34 Q 216 40 212 46 L 118 50 Z" fill={`url(#${id})`} />
+      <circle cx="118" cy="40" r="5" fill="#0a0a0a" stroke="#f4f0e9" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/** Poste de barbeiro (tela de login) — nas cores da marca: preto, creme e vermelho. */
 export function BarberPole({ className }: { className?: string }) {
+  const u = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 80 220" className={className} aria-hidden>
       <defs>
-        <linearGradient id="pole-metal" x1="0" x2="1">
-          <stop offset="0" stopColor="#5e4a22" />
-          <stop offset=".35" stopColor="#f0d9a6" />
-          <stop offset=".6" stopColor="#c9a35c" />
-          <stop offset="1" stopColor="#4a3a1a" />
+        <linearGradient id={`m${u}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#3b3934" />
+          <stop offset=".35" stopColor="#f4f0e9" />
+          <stop offset=".6" stopColor="#c9c1b3" />
+          <stop offset="1" stopColor="#2d2b27" />
         </linearGradient>
-        <radialGradient id="pole-ball" cx=".35" cy=".3" r=".8">
-          <stop offset="0" stopColor="#fff4d6" />
-          <stop offset=".35" stopColor="#d9b56e" />
-          <stop offset="1" stopColor="#5e4a22" />
+        <radialGradient id={`b${u}`} cx=".35" cy=".3" r=".8">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".4" stopColor="#d8d0c2" />
+          <stop offset="1" stopColor="#3b3934" />
         </radialGradient>
-        <linearGradient id="pole-glass" x1="0" x2="1">
+        <linearGradient id={`g${u}`} x1="0" x2="1">
           <stop offset="0" stopColor="#000" stopOpacity=".55" />
           <stop offset=".25" stopColor="#fff" stopOpacity=".18" />
           <stop offset=".4" stopColor="#fff" stopOpacity="0" />
           <stop offset=".85" stopColor="#000" stopOpacity=".2" />
           <stop offset="1" stopColor="#000" stopOpacity=".6" />
         </linearGradient>
-        <pattern id="pole-bands" width="200" height="48" patternUnits="userSpaceOnUse">
-          <rect width="200" height="12" y="0" fill="#eee7da" />
-          <rect width="200" height="12" y="12" fill="#111113" />
-          <rect width="200" height="12" y="24" fill="#c9a35c" />
-          <rect width="200" height="12" y="36" fill="#111113" />
+        <pattern id={`p${u}`} width="200" height="48" patternUnits="userSpaceOnUse">
+          <rect width="200" height="12" y="0" fill="#f4f0e9" />
+          <rect width="200" height="12" y="12" fill="#0a0a0a" />
+          <rect width="200" height="12" y="24" fill="#c8312b" />
+          <rect width="200" height="12" y="36" fill="#0a0a0a" />
         </pattern>
-        <clipPath id="pole-clip">
+        <clipPath id={`c${u}`}>
           <rect x="18" y="46" width="44" height="128" rx="6" />
         </clipPath>
       </defs>
-      <circle cx="40" cy="18" r="14" fill="url(#pole-ball)" />
-      <rect x="22" y="30" width="36" height="6" rx="2" fill="url(#pole-metal)" />
-      <rect x="14" y="36" width="52" height="10" rx="3" fill="url(#pole-metal)" />
-      <g clipPath="url(#pole-clip)">
+      <circle cx="40" cy="18" r="14" fill={`url(#b${u})`} />
+      <rect x="22" y="30" width="36" height="6" rx="2" fill={`url(#m${u})`} />
+      <rect x="14" y="36" width="52" height="10" rx="3" fill={`url(#m${u})`} />
+      <g clipPath={`url(#c${u})`}>
         <g transform="rotate(-28 40 110)">
           <g>
-            <rect x="-60" y="-96" width="200" height="384" fill="url(#pole-bands)" />
+            <rect x="-60" y="-96" width="200" height="384" fill={`url(#p${u})`} />
             <animateTransform attributeName="transform" type="translate" from="0 0" to="0 48" dur="1.1s" repeatCount="indefinite" />
           </g>
         </g>
-        <rect x="18" y="46" width="44" height="128" fill="url(#pole-glass)" />
+        <rect x="18" y="46" width="44" height="128" fill={`url(#g${u})`} />
       </g>
-      <rect x="14" y="174" width="52" height="10" rx="3" fill="url(#pole-metal)" />
-      <rect x="22" y="184" width="36" height="8" rx="2" fill="url(#pole-metal)" />
-      <rect x="28" y="192" width="24" height="20" rx="3" fill="url(#pole-metal)" />
+      <rect x="14" y="174" width="52" height="10" rx="3" fill={`url(#m${u})`} />
+      <rect x="22" y="184" width="36" height="8" rx="2" fill={`url(#m${u})`} />
+      <rect x="28" y="192" width="24" height="20" rx="3" fill={`url(#m${u})`} />
     </svg>
   );
 }

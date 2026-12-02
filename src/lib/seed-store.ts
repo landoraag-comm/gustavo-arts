@@ -1,0 +1,135 @@
+import type { Product } from "./types";
+
+/**
+ * Produtos de exemplo da vitrine (ilustrações em /public/loja).
+ * No modo demonstração a loja já abre com eles; com o Firebase ligado, o dono pode importá-los
+ * em Painel → Produtos → "Importar exemplos" e depois trocar por fotos e preços reais.
+ */
+const ROUPAS = ["P", "M", "G", "GG"];
+const st = (sizes: string[], qty: number[]) => Object.fromEntries(sizes.map((s, i) => [s, qty[i] ?? 0]));
+
+let o = 0;
+const p = (x: Omit<Product, "order" | "createdAt" | "active"> & { active?: boolean }): Product => ({
+  active: true,
+  ...x,
+  order: ++o,
+  createdAt: Date.UTC(2026, 10, 1) + o * 3_600_000,
+});
+
+export const seedProducts: Product[] = [
+  p({
+    id: "camiseta-script-preta",
+    name: "Camiseta Script Preta",
+    description: "Algodão penteado 30.1, modelagem reta. Assinatura Gustavo Arts no peito e a navalha \"Barber & Store\" nas costas.",
+    category: "camisetas",
+    price: 89.9,
+    images: ["/loja/camiseta-script-preta.svg", "/loja/camiseta-script-preta-costas.svg"],
+    sizes: ROUPAS,
+    stock: st(ROUPAS, [6, 10, 9, 4]),
+    color: "Preta",
+    featured: true,
+  }),
+  p({
+    id: "camiseta-script-offwhite",
+    name: "Camiseta Script Off-White",
+    description: "A mesma da vitrine: algodão encorpado, gola canelada e estampa em silk preto na frente e nas costas.",
+    category: "camisetas",
+    price: 89.9,
+    images: ["/loja/camiseta-script-offwhite.svg", "/loja/camiseta-script-offwhite-costas.svg"],
+    sizes: ROUPAS,
+    stock: st(ROUPAS, [3, 8, 7, 2]),
+    color: "Off-white",
+    featured: true,
+  }),
+  p({
+    id: "moletom-canguru-preto",
+    name: "Moletom Canguru Preto",
+    description: "Moletom flanelado por dentro, capuz forrado, bolso canguru e punhos em ribana. Peça de inverno da casa.",
+    category: "moletons",
+    price: 189.9,
+    compareAt: 229.9,
+    images: ["/loja/moletom-preto.svg"],
+    sizes: ROUPAS,
+    stock: st(ROUPAS, [2, 5, 5, 3]),
+    color: "Preto",
+    featured: true,
+  }),
+  p({
+    id: "jogger-areia",
+    name: "Calça Jogger Areia",
+    description: "Moletom leve, cós com cordão e punho no tornozelo. Combina com qualquer camiseta da loja.",
+    category: "calcas",
+    price: 149.9,
+    images: ["/loja/jogger-areia.svg"],
+    sizes: ["38", "40", "42", "44"],
+    stock: st(["38", "40", "42", "44"], [2, 4, 4, 1]),
+    color: "Areia",
+  }),
+  p({
+    id: "camiseta-cinza-mescla",
+    name: "Camiseta Cinza Mescla",
+    description: "Básica premium em cinza mescla com a assinatura em preto.",
+    category: "camisetas",
+    price: 79.9,
+    images: ["/loja/camiseta-cinza-mescla.svg"],
+    sizes: ROUPAS,
+    stock: st(ROUPAS, [4, 6, 6, 3]),
+    color: "Cinza mescla",
+  }),
+  p({
+    id: "camiseta-vermelha",
+    name: "Camiseta Classic Vermelha",
+    description: "Edição vermelha, estampa creme. Tiragem curta.",
+    category: "camisetas",
+    price: 79.9,
+    compareAt: 99.9,
+    images: ["/loja/camiseta-vermelha.svg"],
+    sizes: ROUPAS,
+    stock: st(ROUPAS, [0, 3, 2, 0]),
+    color: "Vermelha",
+  }),
+  p({
+    id: "bone-trucker",
+    name: "Boné Trucker Gustavo Arts",
+    description: "Frente em sarja com bordado, telinha atrás e regulagem snapback.",
+    category: "bones",
+    price: 69.9,
+    images: ["/loja/bone-trucker.svg"],
+    sizes: ["Único"],
+    stock: { Único: 12 },
+    color: "Preto",
+    featured: true,
+  }),
+  p({
+    id: "pomada-matte",
+    name: "Pomada Modeladora Matte 120 g",
+    description: "Fixação forte, efeito seco e sem brilho — a mesma que usamos na cadeira. Sai fácil na lavagem.",
+    category: "cuidados",
+    price: 39.9,
+    images: ["/loja/pomada-matte.svg"],
+    sizes: ["Único"],
+    stock: { Único: 18 },
+  }),
+  p({
+    id: "oleo-barba",
+    name: "Óleo para Barba 30 ml",
+    description: "Hidrata os fios e a pele, tira o ressecamento e deixa a barba alinhada. Aroma amadeirado.",
+    category: "cuidados",
+    price: 34.9,
+    images: ["/loja/oleo-barba.svg"],
+    sizes: ["Único"],
+    stock: { Único: 15 },
+  }),
+  p({
+    id: "kit-barba",
+    name: "Kit Barba & Cabelo",
+    description: "Pomada matte 120 g + óleo para barba 30 ml. Ótimo para presente.",
+    category: "cuidados",
+    price: 69.9,
+    compareAt: 74.8,
+    images: ["/loja/kit-barba.svg"],
+    sizes: ["Único"],
+    stock: { Único: 7 },
+    featured: true,
+  }),
+];

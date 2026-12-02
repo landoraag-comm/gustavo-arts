@@ -1,10 +1,11 @@
 rules_version = '2';
 
-// MB Style — regras de segurança do Firestore
+// Gustavo Arts — regras de segurança do Firestore
 //
 // Princípio: o público só enxerga "livre/ocupado" (coleção busy, sem dados do cliente).
 // Agendamentos (nome, celular) só são lidos pelo barbeiro dono da agenda,
 // pelo administrador e pelo próprio cliente logado.
+// Loja: produtos são públicos (só o dono edita); pedidos só o dono e o próprio cliente leem.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -123,6 +124,40 @@ service cloud.firestore {
           isBarberOf(resource.data.barberId)
           || (signedIn() && resource.data.clientUid == request.auth.uid && request.resource.data.status == 'cancelled')
         );
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Loja: vitrine ──
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Loja: pedidos ──
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.clientUid == request.auth.uid);
+
+      // Qualquer visitante pode fazer pedido, que sempre nasce "novo" e sem baixar estoque.
+      allow create: if request.resource.data.keys().hasAll(['code', 'items', 'subtotal', 'deliveryFee', 'total', 'customerName', 'customerPhone', 'clientUid', 'fulfillment', 'payment', 'status', 'stockApplied', 'createdAt'])
+        && request.resource.data.status == 'novo'
+        && request.resource.data.stockApplied == false
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 30
+        && request.resource.data.subtotal is number && request.resource.data.subtotal > 0
+        && request.resource.data.deliveryFee is number && request.resource.data.deliveryFee >= 0 && request.resource.data.deliveryFee <= 100
+        && request.resource.data.total == request.resource.data.subtotal + request.resource.data.deliveryFee
+        && request.resource.data.customerName is string && request.resource.data.customerName.size() >= 2 && request.resource.data.customerName.size() <= 80
+        && request.resource.data.customerPhone is string && request.resource.data.customerPhone.size() >= 8 && request.resource.data.customerPhone.size() <= 20
+        && request.resource.data.fulfillment in ['retirada', 'entrega']
+        && request.resource.data.payment in ['pix', 'cartao', 'dinheiro']
+        && (request.resource.data.clientUid == null || (signedIn() && request.resource.data.clientUid == request.auth.uid));
+
+      // O dono muda tudo; o cliente só cancela o próprio pedido enquanto ainda é "novo".
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.clientUid == request.auth.uid
+            && resource.data.status == 'novo'
+            && request.resource.data.status == 'cancelado'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']));
 
       allow delete: if isAdmin();
     }
