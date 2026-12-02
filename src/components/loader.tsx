@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "./brand";
 
 /** Duração mínima da tela de carregamento (ms), mesmo que o site já tenha carregado. */
-const DURATION = 1000;
+const DURATION = 650;
 
 /**
  * Fica `true` depois que a tela de carregamento aparece. Vive só na memória da página:

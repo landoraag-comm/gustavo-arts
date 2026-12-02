@@ -81,7 +81,7 @@ export function Storefront() {
 
       {/* filtros */}
       <section className="sticky top-[calc(5.2rem+env(safe-area-inset-top))] z-30 mx-auto mt-8 max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-3 rounded-[1.6rem] border border-line bg-coal/95 p-2 backdrop-blur md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 rounded-[1.6rem] border border-line bg-coal p-2 md:flex-row md:items-center">
           <div className="no-scrollbar flex flex-1 gap-1 overflow-x-auto">
             {[{ id: "todas" as const, plural: "Tudo" }, ...cats].map((c) => (
               <button

@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { data, type Profile } from "@/lib/data";
 import type { Barber, Product, Service } from "@/lib/types";
+import { seedServices } from "@/lib/seed";
+import { seedProducts } from "@/lib/seed-store";
 
 interface Ctx {
   profile: Profile | null;
@@ -29,20 +31,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [productsReady, setProductsReady] = useState(false);
 
   const refreshProducts = async () => {
-    setProducts(await data.listProducts());
+    const p = await data.listProducts();
+    // loja ainda sem produtos no banco (o dono não abriu o painel): mostra os padrões
+    setProducts(p.length ? p : seedProducts);
     setProductsReady(true);
   };
 
   const refreshCatalog = async () => {
     const [b, s] = await Promise.all([data.listBarbers(), data.listServices()]);
     setBarbers(b);
-    setServices(s);
+    // catálogo ainda vazio no banco: mostra os serviços padrão (o painel cria eles de verdade)
+    setServices(s.length ? s : seedServices);
     setCatalogReady(true);
   };
 
   useEffect(() => {
     refreshCatalog().catch(() => setCatalogReady(true));
-    refreshProducts().catch(() => setProductsReady(true));
+    refreshProducts().catch(() => {
+      setProducts(seedProducts);
+      setProductsReady(true);
+    });
     return data.onAuth((p) => {
       setProfile(p);
       setAuthReady(true);

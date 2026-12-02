@@ -11,7 +11,6 @@ import { ProductCard } from "../store/product-ui";
 export function StoreShowcase() {
   const { products, productsReady } = useApp();
   const featured = [...products].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || a.order - b.order).slice(0, 8);
-  if (productsReady && featured.length === 0) return null;
 
   return (
     <section id="loja" className="relative py-16 sm:py-28">

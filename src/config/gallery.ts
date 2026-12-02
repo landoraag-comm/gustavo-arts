@@ -1,10 +1,9 @@
 /**
- * Fotos da seção "O espaço".
- * Por enquanto são recortes da foto da fachada. Troque pelas fotos reais da Gustavo Arts:
- * salve em /public/fotos/ e use "/fotos/nome.jpg".
+ * Fotos da seção "O espaço" — recriadas a partir de fotos reais da loja.
+ * Para trocar: salve em /public/fotos/ e use "/fotos/nome.jpg".
  */
 export const gallery: { src?: string; alt: string }[] = [
-  { src: "/fotos/vitrine.jpg", alt: "A vitrine" },
-  { src: "/fotos/arara.jpg", alt: "As araras" },
-  { src: "/fotos/letreiro.jpg", alt: "A fachada" },
+  { src: "/fotos/loja-interior.jpg", alt: "A loja" },
+  { src: "/fotos/loja-araras.jpg", alt: "As araras" },
+  { src: "/fotos/loja-bones.jpg", alt: "Parede de bonés" },
 ];

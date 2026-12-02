@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -23,8 +23,7 @@ const links = [
  * o painel claro e o resto fica branco sobre o preto, exatamente como no letreiro da loja.
  */
 export function Nav() {
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
+  const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const { profile } = useApp();
@@ -32,7 +31,8 @@ export function Nav() {
   const count = cartCount(useCart());
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    setCompact(y > 40);
+    const c = y > 40;
+    if (c !== compact) setCompact(c);
   });
 
   const accountHref = profile ? (profile.role === "client" ? "/conta" : "/painel") : "/entrar";
@@ -49,14 +49,12 @@ export function Nav() {
         <nav
           className={clsx(
             "facade-split relative flex w-full max-w-6xl items-center justify-between overflow-hidden rounded-full border border-white/10 pr-2 transition-[padding,box-shadow] duration-300",
-            compact ? "py-1.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.95)]" : "py-2.5",
+            compact ? "py-1 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.95)]" : "py-1.5",
           )}
         >
-          {/* barrinha de progresso da rolagem */}
-          <motion.span style={{ scaleX: progress }} className="pointer-events-none absolute inset-x-6 bottom-0 h-px origin-left bg-gold/70" />
           <Link href="/" aria-label="Gustavo Arts — início" className="facade-logo shrink-0 py-1">
-            <Logo variant="light" className="logo-light block h-auto w-full" />
-            <Logo variant="split" className="logo-split h-auto w-full" />
+            <Logo variant="light" full className="logo-light block h-auto w-full" />
+            <Logo variant="split" full className="logo-split h-auto w-full" />
           </Link>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -136,8 +134,8 @@ export function Nav() {
             <div className="safe-top flex items-center justify-between px-4">
               <div className="facade-split flex w-full items-center justify-between rounded-full border border-white/10 py-2.5 pr-2">
                 <span className="facade-logo py-1">
-                  <Logo variant="light" className="logo-light block h-auto w-full" />
-            <Logo variant="split" className="logo-split h-auto w-full" />
+                  <Logo variant="light" full className="logo-light block h-auto w-full" />
+            <Logo variant="split" full className="logo-split h-auto w-full" />
                 </span>
                 <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="flex h-10 w-10 items-center justify-center rounded-full border border-line">
                   <X className="h-5 w-5" />

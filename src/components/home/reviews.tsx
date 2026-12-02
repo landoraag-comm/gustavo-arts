@@ -20,7 +20,7 @@ function Stars({ className }: { className?: string }) {
 
 function Card({ r }: { r: (typeof G.reviews)[number] }) {
   return (
-    <figure className="flex w-[78vw] max-w-[22rem] shrink-0 flex-col justify-between rounded-3xl border border-line bg-coal/90 p-6 sm:w-[22rem]">
+    <figure className="flex w-[78vw] max-w-[22rem] shrink-0 snap-start flex-col justify-between rounded-3xl border border-line bg-coal/90 p-6 sm:w-[22rem]">
       <div>
         <Stars />
         <blockquote className="mt-4 text-[0.98rem] leading-relaxed text-bone/85">“{r.text}”</blockquote>
@@ -38,7 +38,7 @@ function Card({ r }: { r: (typeof G.reviews)[number] }) {
 
 /** Avaliações reais do perfil do Google, correndo devagar (pausa ao passar o mouse). */
 export function Reviews() {
-  const row = [...G.reviews, ...G.reviews];
+  const row = G.reviews;
   return (
     <section id="avaliacoes" className="relative overflow-hidden py-16 sm:py-28">
       <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8 px-6">
@@ -68,10 +68,8 @@ export function Reviews() {
         </Reveal>
       </div>
 
-      <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} className="group/rev relative mt-12">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#100f0e] to-transparent sm:w-40" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#100f0e] to-transparent sm:w-40" />
-        <div className="reviews-track flex w-max gap-4 px-4 group-hover/rev:[animation-play-state:paused]">
+      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mx-auto mt-12 max-w-6xl">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2">
           {row.map((r, i) => (
             <Card key={i} r={r} />
           ))}

@@ -125,47 +125,22 @@ h2.font-display {
   position: relative;
   isolation: isolate;
 }
+/* Fundo FIXO na tela (não rola junto): uma camada do tamanho da janela, pintada uma vez só.
+   Textura de reboco + luzes quentes suaves. Leve para o celular. */
 .backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  background-color: #100f0e;
-}
-/* parede de reboco: textura visível na página toda, um pouco mais escura logo abaixo do topo */
-.backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/fundo/parede-textura.jpg") 0 0 / 900px 540px repeat;
-  opacity: 0.85;
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.35) 0, rgb(0 0 0 / 0.35) 70vh, #000 calc(70vh + 420px));
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.35) 0, rgb(0 0 0 / 0.35) 70vh, #000 calc(70vh + 420px));
-}
-/* luzes quentes de spot (como na fachada ao entardecer) e um pouco de vinheta nas bordas */
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 820px 620px at 8% calc(100vh + 380px), rgb(222 140 60 / 0.2), transparent 70%),
-    radial-gradient(ellipse 760px 600px at 96% 34%, rgb(222 140 60 / 0.14), transparent 70%),
-    radial-gradient(ellipse 900px 700px at 4% 58%, rgb(222 140 60 / 0.13), transparent 70%),
-    radial-gradient(ellipse 700px 560px at 92% 78%, rgb(222 140 60 / 0.12), transparent 70%),
-    radial-gradient(ellipse 600px 380px at 50% 100%, rgb(200 49 43 / 0.07), transparent 70%),
-    linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent 16%, transparent 84%, rgb(0 0 0 / 0.45));
-}
-/* faixas de luz de spot que descem do teto (detalhe sutil, estático) */
-.spotlights {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    conic-gradient(from 180deg at 18% -10%, transparent 172deg, rgb(255 214 160 / 0.05) 180deg, transparent 188deg),
-    conic-gradient(from 180deg at 82% -10%, transparent 173deg, rgb(255 214 160 / 0.045) 180deg, transparent 187deg);
+    radial-gradient(ellipse 70% 55% at 0% 100%, rgb(222 140 60 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 20%, rgb(222 140 60 / 0.1), transparent 70%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.4), transparent 18%, transparent 82%, rgb(0 0 0 / 0.4)),
+    linear-gradient(rgb(16 15 14 / 0.25), rgb(16 15 14 / 0.25)),
+    url("/fundo/parede-textura.jpg") 0 0 / 900px 540px repeat,
+    #100f0e;
 }
+.spotlights { display: none; }
 
 /* faixa listrada de poste de barbeiro (detalhe decorativo) */
 .pole-stripes {
@@ -173,9 +148,9 @@ h2.font-display {
 }
 
 /* ── Menu dividido como a fachada: painel claro até o corte do logo, preto no resto ──
-   --logo-w = largura do logo; --pad = recuo do logo; o corte fica em 34,23% do logo. */
+   --logo-w = largura do logo; --pad = recuo do logo; o corte fica em 34,15% do logo (versão com a navalha). */
 .facade-split {
-  --logo-w: 128px;
+  --logo-w: 116px;
   --pad: 1.25rem;
   background: rgb(10 10 10 / 0.94);
 }
@@ -186,14 +161,14 @@ h2.font-display {
   .facade-split .logo-split { display: block; }
   .facade-split {
   background:
-    linear-gradient(90deg, var(--color-paper) 0 calc(var(--pad) + var(--logo-w) * 0.3423), transparent 0),
+    linear-gradient(90deg, var(--color-paper) 0 calc(var(--pad) + var(--logo-w) * 0.3415), transparent 0),
     rgb(10 10 10 / 0.94);
   background-repeat: no-repeat;
   background-origin: border-box;
   }
 }
 @media (min-width: 640px) {
-  .facade-split { --logo-w: 150px; --pad: 1.5rem; }
+  .facade-split { --logo-w: 140px; --pad: 1.5rem; }
 }
 .facade-split .facade-logo { width: var(--logo-w); margin-left: var(--pad); }
 
@@ -266,9 +241,7 @@ h2.font-display {
 .marquee {
   animation: marquee 48s linear infinite;
 }
-.reviews-track {
-  animation: marquee 60s linear infinite;
-}
+
 
 
 /* ── Áreas seguras do celular (barra de endereço/abas do navegador, notch, barra de gestos) ──

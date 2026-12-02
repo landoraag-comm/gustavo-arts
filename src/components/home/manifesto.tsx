@@ -5,9 +5,6 @@ import { Counter } from "../fx";
 import { useApp } from "../providers";
 import { OrnamentDivider } from "../ornaments";
 
-const MANIFESTO =
-  "Desde 2012 a gente faz duas coisas: corte com capricho e roupa com atitude. Você senta na cadeira, sai alinhado — e, se quiser, leva o estilo para casa.".split(" ");
-
 export function Manifesto() {
   const { services, barbers, products } = useApp();
 
@@ -15,20 +12,16 @@ export function Manifesto() {
     <section className="relative overflow-hidden border-t border-line py-16 sm:py-28 lg:py-36">
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <OrnamentDivider className="mb-10" />
-        <p className="mx-auto max-w-2xl text-[clamp(1.15rem,2.3vw,1.75rem)] font-light leading-[1.5] text-bone/85">
-          {MANIFESTO.map((w, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0.12 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: "-20% 0px -20% 0px" }}
-              transition={{ duration: 0.5, delay: i * 0.035 }}
-              className={w === "capricho" ? "font-script text-[1.3em] text-gold-soft" : w === "atitude." ? "font-semibold text-bone" : undefined}
-            >
-              {w}{" "}
-            </motion.span>
-          ))}
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-2xl text-[clamp(1.15rem,2.3vw,1.75rem)] font-light leading-[1.5] text-bone/85"
+        >
+          Desde 2012 a gente faz duas coisas: corte com <span className="font-script text-[1.3em] text-gold-soft">capricho</span> e roupa com{" "}
+          <span className="font-semibold text-bone">atitude.</span> Você senta na cadeira, sai alinhado — e, se quiser, leva o estilo para casa.
+        </motion.p>
 
         <div className="mx-auto mt-10 grid max-w-3xl sm:mt-16 grid-cols-2 gap-3 sm:grid-cols-4">
           {[

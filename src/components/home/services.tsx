@@ -65,7 +65,7 @@ export function Services() {
     <section id="servicos" className="relative overflow-hidden py-16 sm:py-28 lg:py-36">
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal>
-          <Eyebrow>O cardápio</Eyebrow>
+          <Eyebrow>O catálogo</Eyebrow>
         </Reveal>
         <h2 className="mt-6 font-display text-[2.4rem] leading-[1.02] sm:text-6xl lg:text-7xl">
           <CharReveal text="Serviços" inView />{" "}
