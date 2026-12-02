@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: `${site.tagline}. Barbearia e loja de roupas desde ${site.since}: agende seu corte online e compre na vitrine da loja.`,
   icons: {
     icon: [
-      { url: "/brand/favicon-ga.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon-gustavo-arts.svg", type: "image/svg+xml" },
       { url: "/brand/icon-32.png", sizes: "32x32", type: "image/png" },
     ],
     apple: { url: "/brand/icon-180.png", sizes: "180x180" },
