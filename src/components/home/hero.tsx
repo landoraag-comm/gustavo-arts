@@ -48,7 +48,7 @@ export function Hero() {
             Barber &amp; Store <span className="h-1 w-1 rounded-full bg-ember" /> Desde {site.since}
           </motion.p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.4rem,6vw,4.9rem)] leading-[0.95] uppercase">
+          <h1 className="mt-6 font-display text-[clamp(3.1rem,8vw,6.6rem)] leading-[0.9] uppercase">
             <span className="block">
               <CharReveal text="Corte na cadeira," delay={D + 0.15} />
             </span>

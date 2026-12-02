@@ -18,7 +18,7 @@
   --color-warn: #e2b55b;
   --color-bad: #e0624f;
 
-  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Kaushan Script", "Brush Script MT", cursive;
   --font-logo: "Kaushan Script", cursive;
@@ -75,16 +75,18 @@ body {
   }
 }
 
-/* Títulos: Montserrat pesada — a mesma família geométrica do "BARBER & STORE" do letreiro */
+/* Títulos: Big Shoulders Display — condensada de letreiro, sempre em maiúsculas */
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
   font-feature-settings: "kern", "lnum";
 }
 h1.font-display,
 h2.font-display {
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.95;
 }
 /* O destaque em itálico dos títulos vira a assinatura em script — o mesmo traço do logo */
 .font-display .italic,
@@ -103,7 +105,7 @@ h2.font-display {
   padding-right: 0.08em;
 }
 .label {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.32em;
